@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+backend/data/*.db
+# 密钥与用户上传的临时资料不进仓库
+backend/data/model_settings.json
+backend/data/uploads/
+.venv/
+venv/
+.DS_Store
