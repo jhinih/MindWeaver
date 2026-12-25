@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 
 from .knowledge import KB, KnowledgeBase
+from .textutil import clean_obj
 
 
 class PracticeEngine:
@@ -78,8 +79,9 @@ class PracticeEngine:
                             f"命中 {max(1, len(keywords) - 1)} 个及以上即合格；查证链接可核对出处。"),
             "references": k["references"],
         })
-        return {"knowledge": kid, "name": k["name"], "direction": k["direction"],
-                "offline": True, "questions": questions[:max(1, min(count, 3))]}
+        return clean_obj({"knowledge": kid, "name": k["name"], "direction": k["direction"],
+                          "offline": True,
+                          "questions": questions[:max(1, min(count, 3))]})
 
     def check(self, kid: str, qid: str, answer, question_bank: dict | None = None) -> dict:
         bank = question_bank or self.generate(kid)
@@ -97,14 +99,14 @@ class PracticeEngine:
             text = str(answer or "")
             keywords_hit = [w for w in q.get("keywords", []) if w in text]
             correct = len(keywords_hit) >= max(1, len(q.get("keywords", [])) - 1)
-        return {"qid": qid, "type": q["type"], "correct": correct,
+        return clean_obj({"qid": qid, "type": q["type"], "correct": correct,
                 "answer": q["options"][q["answer_index"]] if q["type"] == "single"
                 else q.get("reference_answer", ""),
                 "explanation": q.get("explanation", ""),
                 "evidence": q.get("evidence", ""),
                 "keywords": q.get("keywords", []), "keywords_hit": keywords_hit,
                 "knowledge": kid, "name": bank.get("name", kid),
-                "references": q["references"]}
+                "references": q["references"]})
 
 
 class MasteryStore:

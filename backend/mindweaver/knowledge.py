@@ -12,6 +12,8 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from .textutil import clean_obj, decode_entities
+
 DEFAULT_DATA = Path(__file__).resolve().parent.parent / "data" / "ai_knowledge.json"
 
 
@@ -44,7 +46,8 @@ def _cosine(a: Counter, b: Counter) -> float:
 class KnowledgeBase:
     def __init__(self, path: str | Path | None = None) -> None:
         self.path = Path(path) if path else DEFAULT_DATA
-        self.data = json.loads(self.path.read_text(encoding="utf-8"))
+        # 历史收藏可能带网页源的 HTML 实体，载入即清洗，练习/问答/导出不再出现乱码
+        self.data = clean_obj(json.loads(self.path.read_text(encoding="utf-8")))
         self._reindex()
 
     def _reindex(self) -> None:
@@ -244,7 +247,7 @@ class KnowledgeBase:
                 continue
             v = payload[f]
             if f in ("name", "summary", "direction"):
-                out[f] = str(v).strip()
+                out[f] = decode_entities(v).strip()
             elif f == "difficulty":
                 try:
                     out[f] = max(1, min(3, int(v)))
@@ -258,7 +261,7 @@ class KnowledgeBase:
                     refs.append(self._ref(r))
                 out[f] = refs
             else:
-                out[f] = self._as_list(v)
+                out[f] = [decode_entities(x) for x in self._as_list(v)]
         if not out["name"]:
             raise ValueError("知识点名称不能为空")
         if not out["summary"]:
@@ -318,12 +321,12 @@ class KnowledgeBase:
     def _ref(cls, ref: dict) -> dict:
         if not isinstance(ref, dict) or not str(ref.get("url", "")).strip():
             raise ValueError("参考链接必须带 url")
-        out = {"title": str(ref.get("title") or ref["url"]).strip(),
-               "url": str(ref["url"]).strip(),
-               "type": str(ref.get("type") or "doc").strip()}
+        out = {"title": decode_entities(ref.get("title") or ref["url"]).strip(),
+               "url": decode_entities(ref["url"]).strip(),
+               "type": decode_entities(ref.get("type") or "doc").strip()}
         for k in cls.META_KEYS:
             if ref.get(k) not in (None, ""):
-                out[k] = ref[k]
+                out[k] = decode_entities(ref[k]) if isinstance(ref[k], str) else ref[k]
         return out
 
     def add_reference(self, kid: str, ref: dict) -> dict:
@@ -408,10 +411,10 @@ class KnowledgeBase:
         url = str(hit.get("url") or "").strip()
         if not url.startswith("http"):
             raise ValueError("只能收藏实时检索返回的真实链接")
-        title = str(hit.get("title") or url).strip()[:160]
-        snippet = str(hit.get("snippet") or "").strip()
+        title = decode_entities(hit.get("title") or url).strip()[:160]
+        snippet = decode_entities(hit.get("snippet") or "").strip()
         source = str(hit.get("source") or "").strip()
-        source_label = str(hit.get("source_label") or source or "外部检索").strip()
+        source_label = decode_entities(hit.get("source_label") or source or "外部检索").strip()
         ref = self._ref({
             "title": title, "url": url, "type": str(hit.get("type") or "doc"),
             "origin": "collected", "source": source, "source_label": source_label,
@@ -441,7 +444,7 @@ class KnowledgeBase:
             raise ValueError(f"方向不存在：{did}")
         kid = self.next_id()
         item = self._normalize_item({
-            "id": kid, "name": (name.strip() if isinstance(name, str) else "") or title[:40],
+            "id": kid, "name": (decode_entities(name).strip() if isinstance(name, str) else "") or title[:40],
             "summary": (snippet or f"收藏自 {source_label} 的实时检索资料：{title}")[:200],
             "direction": did, "difficulty": 2, "key_tech": [], "prerequisites": [],
             "related": [], "references": [ref], "projects": [],

@@ -31,10 +31,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from html import unescape
 from typing import Any, Callable
 
 from . import llm
+from .textutil import decode_entities
 
 DEFAULT_LIMIT = 8
 DEFAULT_TIMEOUT = 7.0
@@ -107,13 +107,17 @@ def _get(url: str, timeout: float = DEFAULT_TIMEOUT, accept: str = "application/
 
 
 def _clean(text: Any, cap: int = 520) -> str:
+    # 先去标签，再解码实体（避免 &lt; 被还原成尖括号后又当成标签删掉正文），
+    # 最后把 &ensp;/&nbsp; 这类空白实体折叠成普通空格。
     s = _TAG.sub(" ", str(text or ""))
+    s = decode_entities(s)
     return re.sub(r"\s+", " ", s).strip()[:cap]
 
 
 def _hit(title: str, url: str, snippet: str, source: str,
          site_name: str = "") -> dict:
     web = source in WEB_SOURCES
+    url = decode_entities(url).strip()
     domestic = is_domestic(url)
     d = {"title": _clean(title, 160), "url": url, "snippet": _clean(snippet),
          "source": source, "source_label": SOURCE_LABELS[source],
@@ -158,7 +162,7 @@ def _deepseek(query: str, per_source: int, timeout: float = DEFAULT_TIMEOUT) -> 
         link = str(it.get("url") or "").strip()
         title = str(it.get("title") or it.get("site_name") or "").strip()
         if title and link.startswith("http"):
-            out.append(_hit(title, unescape(link), str(it.get("summary") or ""),
+            out.append(_hit(title, decode_entities(link), str(it.get("summary") or ""),
                             "deepseek", str(it.get("site_name") or "")))
     return out
 
@@ -184,7 +188,7 @@ def _parse_bing(page: str, per_source: int, source: str) -> list[dict]:
         m = _BING_TITLE.search(block)
         if not m:
             continue
-        link = unescape(m.group(1))
+        link = decode_entities(m.group(1))
         if not link.startswith("http") or "bing.com/ck/" in link or "go.microsoft.com" in link:
             continue
         title = _clean(_TAG.sub(" ", m.group(2)))
@@ -262,7 +266,7 @@ def _parse_so(page: str, per_source: int) -> list[dict]:
         m = _SO_TITLE.search(block)
         if not m:
             continue
-        link = unescape(m.group(2))
+        link = decode_entities(m.group(2))
         if not link.startswith("http"):
             continue
         title = _clean(_TAG.sub(" ", m.group(3)))
