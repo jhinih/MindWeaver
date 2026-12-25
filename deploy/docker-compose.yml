@@ -1,0 +1,17 @@
+services:
+  mindweaver:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../samples:/app/samples
+    # 镜像内不含密钥；默认走 DeepSeek，Key 由部署者用环境变量注入（留空则回落本地离线解析）
+    environment:
+      MINDMAP_LLM_MODE: ${MINDMAP_LLM_MODE:-model}
+      MINDMAP_LLM_BASE_URL: ${MINDMAP_LLM_BASE_URL:-https://api.deepseek.com}
+      MINDMAP_LLM_API_KEY: ${MINDMAP_LLM_API_KEY:-}
+      MINDMAP_LLM_MODEL: ${MINDMAP_LLM_MODEL:-deepseek-chat}
+      MINDMAP_LLM_MODEL_DEEP: ${MINDMAP_LLM_MODEL_DEEP:-deepseek-reasoner}
+    restart: unless-stopped

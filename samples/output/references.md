@@ -1,0 +1,111 @@
+# AI 知识点参考链接总表
+
+共 75 条去重参考链接，5 个课程参考项目。
+
+- [Airflow DAG 概念](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html) 〔doc · 内置知识点库〕 关联节点：工作流编排与 DAG 调度（K04，难度 3）、把多步骤任务建模为有向无环图，节点为工具或模型调用，、关键技术：DAG 拓扑排序、状态机持久化、参数化运行
+- [SORT: Simple Online and Realtime Tracking](https://arxiv.org/abs/1602.00763) 〔paper · 内置知识点库〕 关联节点：多目标跟踪与 ID 保持（K21，难度 3）、以卡尔曼运动预测加匈牙利匹配关联跨帧检测框，处理遮挡、关键技术：卡尔曼预测、匈牙利匹配、ID Switch
+- [Attention Is All You Need](https://arxiv.org/abs/1706.03762) 〔paper · 内置知识点库〕 关联节点：Transformer 与注意力机制（K31，难度 、自注意力按相关性加权聚合序列信息，是当代语言与多模态、关键技术：自注意力、位置编码、上下文窗口
+- [BERT 论文](https://arxiv.org/abs/1810.04805) 〔paper · 内置知识点库〕 关联节点：Transformer 与注意力机制（K31，难度 、自注意力按相关性加权聚合序列信息，是当代语言与多模态、关键技术：自注意力、位置编码、上下文窗口
+- [OpenPose 论文](https://arxiv.org/abs/1812.08008) 〔paper · 内置知识点库〕 关联节点：人体姿态估计（K23，难度 3）、从图像或视频中定位人体关键点并连成骨架，用于动作识别、关键技术：关键点检测、骨架连接、时序平滑
+- [Sentence-BERT](https://arxiv.org/abs/1908.10084) 〔paper · 内置知识点库〕 关联节点：向量嵌入与语义检索（K09，难度 3）、把文本映射为向量并用近似最近邻检索语义相近片段，弥补、关键技术：嵌入模型、向量库、近似最近邻
+- [RAG 原始论文（Lewis et al.）](https://arxiv.org/abs/2005.11401) 〔paper · 内置知识点库〕 关联节点：RAG 检索增强生成（K10，难度 3）、先检索资料再把命中片段连同问题交给模型，使回答有据可、关键技术：检索—重排—生成链路、引用标注、无模型降级
+- [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239) 〔paper · 内置知识点库〕 关联节点：扩散模型与图像生成（K33，难度 3）、通过逐步去噪从噪声生成图像，支持文生图与图生图、关键技术：去噪扩散、采样调度、种子复现
+- [CLIP 论文](https://arxiv.org/abs/2103.00020) 〔paper · 内置知识点库〕 关联节点：图文对齐与 CLIP（K34，难度 3）、把图像与文本映射到同一语义空间，支持以文搜图与跨模态、关键技术：对比学习、共享嵌入空间、跨模态检索
+- [ByteTrack 论文](https://arxiv.org/abs/2110.06868) 〔paper · 内置知识点库〕 关联节点：多目标跟踪与 ID 保持（K21，难度 3）、以卡尔曼运动预测加匈牙利匹配关联跨帧检测框，处理遮挡、关键技术：卡尔曼预测、匈牙利匹配、ID Switch
+- [Latent Diffusion Models](https://arxiv.org/abs/2112.10752) 〔paper · 内置知识点库〕 关联节点：扩散模型与图像生成（K33，难度 3）、通过逐步去噪从噪声生成图像，支持文生图与图生图、关键技术：去噪扩散、采样调度、种子复现
+- [Chain-of-Thought Prompting](https://arxiv.org/abs/2201.11903) 〔paper · 内置知识点库〕 关联节点：大语言模型推理与提示工程（K01，难度 2）、利用思维链与 ReAct 范式让模型显式给出推理步骤、关键技术：Prompt 模板、Chain-of-Th
+- [gizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629) 〔paper · 内置知识点库〕 关联节点：大语言模型推理与提示工程（K01，难度 2）、利用思维链与 ReAct 范式让模型显式给出推理步骤、关键技术：Prompt 模板、Chain-of-Th
+- [MemGPT / 分层记忆思路](https://arxiv.org/abs/2310.08560) 〔paper · 内置知识点库〕 关联节点：智能体记忆与上下文管理（K06，难度 3）、区分短期会话上下文与长期记忆，通过摘要、检索与淘汰策、关键技术：会话摘要、记忆检索、上下文窗口控制
+- [Server-sent events（MDN）](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events) 〔doc · 内置知识点库〕 关联节点：实时流式交互（SSE / WebSocket）（K3、以服务端推送或全双工通道把中间结果逐帧送达界面，需处、关键技术：SSE 流式帧、WebSocket、断流回
+- [WebSocket API（MDN）](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) 〔doc · 内置知识点库〕 关联节点：实时监测与告警闭环（K30，难度 2）、把采集、判定、告警与处置记录串成闭环，规则判定与证据、关键技术：规则引擎、证据留痕、告警分级
+- [Docker 官方文档](https://docs.docker.com) 〔doc · 内置知识点库〕 关联节点：模型部署与推理加速（K24，难度 3）、通过模型量化、批处理、线程与内存限额把模型放进有限算、关键技术：量化与批处理、Docker 封装、资源限额
+- [Docker 官方文档](https://docs.docker.com/) 〔doc · 内置知识点库〕 关联节点：通过模型量化、批处理、线程与内存限额把模型放进有限算
+- [GitHub Actions 文档](https://docs.github.com/en/actions) 〔repo · 内置知识点库〕 关联节点：CI/CD 与文档断言一致性（K18，难度 3）、把 lint、测试、构建、文档断言与接口快照检查串进、关键技术：流水线门禁、文档—代码对表、构建产物校验
+- [OpenCV 官方文档](https://docs.opencv.org) 〔doc · 内置知识点库〕 关联节点：数字图像处理基础（K19，难度 1）、是视频抽帧、图像去噪、透视标定与可视化渲染的公共基础、关键技术：OpenCV、图像变换、阈值与形态学
+- [OpenCV 官方文档](https://docs.opencv.org/) 〔doc · 内置知识点库〕 关联节点：是视频抽帧、图像去噪、透视标定与可视化渲染的公共基础、关键技术：OpenCV、图像变换、阈值与形态学
+- [OpenCV 几何变换教程](https://docs.opencv.org/4.x/da/d6e/tutorial_py_geometric_transformations.html) 〔doc · 内置知识点库〕 关联节点：透视变换与坐标标定（K22，难度 2）、通过四点透视变换把图像像素坐标映射到平面坐标，完成像、关键技术：四点透视变换、单应性矩阵、距离标定
+- [Python ast 模块文档](https://docs.python.org/3/library/ast.html) 〔doc · 内置知识点库〕 关联节点：代码静态分析与 AST（K13，难度 2）、在不执行代码的前提下解析抽象语法树，检查语法、依赖导、关键技术：ast.parse、依赖导入探测、语法与结
+- [Python logging 文档](https://docs.python.org/3/library/logging.html) 〔doc · 内置知识点库〕 关联节点：日志分析与异常诊断（K15，难度 2）、结构化记录任务轨迹、工具调用与异常分类，按失败类型做、关键技术：结构化日志、失败分类、重试与止损
+- [TOML 解析 tomllib](https://docs.python.org/3/library/tomllib.html) 〔doc · 内置知识点库〕 关联节点：代码仓库体检与依赖探测（K16，难度 3）、识别项目语言、目录形态、依赖清单与测试入口，自动执行、关键技术：目录与依赖探测、冒烟检查、重型依赖熔断
+- [unittest 官方文档](https://docs.python.org/3/library/unittest.html) 〔doc · 内置知识点库〕 关联节点：自动化测试用例生成（K14，难度 2）、由需求、错题或知识点模板批量生成测试用例与同类练习，、关键技术：用例模板、参数化测试、回归验证
+- [SciPy 信号处理](https://docs.scipy.org/doc/scipy/reference/signal.html) 〔doc · 内置知识点库〕 关联节点：传感器采集与数字信号处理（K26，难度 2）、按采样率读取传感器时序数据，做去噪、滤波、滑动平均与、关键技术：采样与去噪、滑动平均 / Savitzky
+- [Ultralytics YOLO 文档](https://docs.ultralytics.com) 〔doc · 内置知识点库〕 关联节点：目标检测（YOLO 系列）（K20，难度 3）、以单阶段检测网络输出目标框与置信度，轻量模型可在 C、关键技术：检测框与置信度、场景微调、mAP / 召回
+- [Ultralytics YOLO 文档](https://docs.ultralytics.com/) 〔doc · 内置知识点库〕 关联节点：以单阶段检测网络输出目标框与置信度，轻量模型可在 C、关键技术：检测框与置信度、场景微调、mAP / 召回
+- [Apache ECharts 雷达图](https://echarts.apache.org) 〔doc · 内置知识点库〕 关联节点：ELO 评分与能力画像雷达（K39，难度 2）、用 ELO 动态匹配难度、用多维雷达呈现能力分布，并、关键技术：ELO 分级、多维雷达、评分口径可解释
+- [Apache ECharts 雷达图](https://echarts.apache.org/) 〔doc · 内置知识点库〕 关联节点：ELO 评分与能力画像雷达（K39，难度 2）、用 ELO 动态匹配难度、用多维雷达呈现能力分布，并、关键技术：ELO 分级、多维雷达、评分口径可解释
+- [Elo rating system](https://en.wikipedia.org/wiki/Elo_rating_system) 〔doc · 内置知识点库〕 关联节点：ELO 评分与能力画像雷达（K39，难度 2）、用 ELO 动态匹配难度、用多维雷达呈现能力分布，并、关键技术：ELO 分级、多维雷达、评分口径可解释
+- [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25) 〔doc · 内置知识点库〕 关联节点：文本切分与 TF-IDF / BM25 检索（K08、按章节或固定窗口切分文本，用词频-逆文档频率或 BM、关键技术：分块与去停用词、TF-IDF 余弦、BM2
+- [FastAPI 官方文档](https://fastapi.tiangolo.com) 〔doc · 内置知识点库〕 关联节点：接口契约与 OpenAPI 快照（K17，难度 2）、以机器可读契约约束前后端字段，导出接口快照并做版本差、关键技术：OpenAPI/Swagger、Pydan
+- [FastAPI 官方文档](https://fastapi.tiangolo.com/) 〔doc · 内置知识点库〕 关联节点：接口契约与 OpenAPI 快照（K17，难度 2）、以机器可读契约约束前后端字段，导出接口快照并做版本差
+- [FFmpeg 官方文档](https://ffmpeg.org/documentation.html) 〔doc · 内置知识点库〕 关联节点：音视频流处理（K29，难度 2）、完成视频解码、抽帧、编码与推流，按关键帧或固定间隔取、关键技术：解码与抽帧、时间戳同步、格式兼容
+- [Git 官方文档](https://git-scm.com/doc) 〔doc · 内置知识点库〕 关联节点：代码仓库体检与依赖探测（K16，难度 3）、识别项目语言、目录形态、依赖清单与测试入口，自动执行、关键技术：目录与依赖探测、冒烟检查、重型依赖熔断
+- [Labor-Law：法条检索增强问答](https://github.com/0623som7/Labor-Law-AI-Advisory-System) 〔repo · 内置知识点库〕 关联节点：RAG 检索增强生成（K10，难度 3）、先检索资料再把命中片段连同问题交给模型，使回答有据可、关键技术：检索—重排—生成链路、引用标注、无模型降级
+- [Labor-Law-AI-Advisory-System](https://github.com/0623som7/Labor-Law-AI-Advisory-System（FastAPI) 〔repo · 内置知识点库〕 关联节点：课程参考项目、可借鉴：BYOK 自带模型密钥与加密存储、可借鉴：SSE 流式输出
+- [DebateForge：按意图注册工具与 BYOK](https://github.com/bingqilin456/DebateForge) 〔repo · 内置知识点库〕 关联节点：Function Calling 与工具调用（K02、模型按结构化参数声明选择并调用外部工具，把自然语言意、关键技术：工具注册表、JSON Schema 参数、
+- [DebateForge](https://github.com/bingqilin456/DebateForge（Go) 〔repo · 内置知识点库〕 关联节点：课程参考项目、可借鉴：BYOK 自带模型密钥与加密存储、可借鉴：SSE 流式输出
+- [genai-mindmap：个性化偏好记忆](https://github.com/c3502419401-chen/genai-mindmap) 〔repo · 内置知识点库〕 关联节点：智能体记忆与上下文管理（K06，难度 3）、区分短期会话上下文与长期记忆，通过摘要、检索与淘汰策、关键技术：会话摘要、记忆检索、上下文窗口控制
+- [genai-mindmap](https://github.com/c3502419401-chen/genai-mindmap（FastAPI) 〔repo · 内置知识点库〕 关联节点：课程参考项目、可借鉴：BYOK 自带模型密钥与加密存储、可借鉴：SSE 流式输出
+- [FAISS 向量检索库](https://github.com/facebookresearch/faiss) 〔repo · 内置知识点库〕 关联节点：向量嵌入与语义检索（K09，难度 3）、把文本映射为向量并用近似最近邻检索语义相近片段，弥补、关键技术：嵌入模型、向量库、近似最近邻
+- [MCP 规范仓库](https://github.com/modelcontextprotocol/specification) 〔repo · 内置知识点库〕 关联节点：MCP 工具协议（K03，难度 3）、Model Context Protocol 以统一、关键技术：MCP Server/Client、资源与
+- [OpenAI Whisper](https://github.com/openai/whisper) 〔repo · 内置知识点库〕 关联节点：语音识别与合成（K32，难度 3）、语音输入需支持转写校对与不支持时的键盘回退，并对语音、关键技术：ASR 转写、TTS 合成、能力回退
+- [Bababoi：一道错题变三道同类题](https://github.com/plmt3742/Bababoi-Learning-Machine) 〔repo · 内置知识点库〕 关联节点：自动化测试用例生成（K14，难度 2）、由需求、错题或知识点模板批量生成测试用例与同类练习，、关键技术：用例模板、参数化测试、回归验证
+- [Bababoi-Learning-Machine](https://github.com/plmt3742/Bababoi-Learning-Machine（FastAPI) 〔repo · 内置知识点库〕 关联节点：课程参考项目、可借鉴：BYOK 自带模型密钥与加密存储、可借鉴：SSE 流式输出
+- [Lyceum：8 席 AI 辩手与 18 步赛制](https://github.com/skwdng/Lyceum) 〔repo · 内置知识点库〕 关联节点：多智能体协作与角色分工（K05，难度 3）、为不同智能体设定角色、流派与发言顺序，通过消息总线与、关键技术：角色画像、回合制消息总线、预算与限流
+- [Lyceum](https://github.com/skwdng/Lyceum（Java) 〔repo · 内置知识点库〕 关联节点：课程参考项目、可借鉴：BYOK 自带模型密钥与加密存储、可借鉴：SSE 流式输出
+- [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) 〔repo · 内置知识点库〕 关联节点：多模态文档解析与 OCR（K35，难度 2）、对扫描件与图片做文字识别、版面分析与题目切分，再并入、关键技术：OCR 识别、版面分析、逐条确认
+- [YOLO 仓库](https://github.com/ultralytics/ultralytics) 〔repo · 内置知识点库〕 关联节点：目标检测（YOLO 系列）（K20，难度 3）、以单阶段检测网络输出目标框与置信度，轻量模型可在 C、关键技术：检测框与置信度、场景微调、mAP / 召回
+- [LangGraph 工作流编排文档](https://langchain-ai.github.io/langgraph) 〔doc · 内置知识点库〕 关联节点：工作流编排与 DAG 调度（K04，难度 3）、把多步骤任务建模为有向无环图，节点为工具或模型调用，、关键技术：DAG 拓扑排序、状态机持久化、参数化运行
+- [LangGraph 工作流编排文档](https://langchain-ai.github.io/langgraph/) 〔doc · 内置知识点库〕 关联节点：把多步骤任务建模为有向无环图，节点为工具或模型调用，、关键技术：DAG 拓扑排序、状态机持久化、参数化运行
+- [Model Context Protocol 官方文档](https://modelcontextprotocol.io) 〔doc · 内置知识点库〕 关联节点：MCP 工具协议（K03，难度 3）、Model Context Protocol 以统一、关键技术：MCP Server/Client、资源与
+- [MQTT 官方站点](https://mqtt.org) 〔doc · 内置知识点库〕 关联节点：MQTT 与物联网通信（K27，难度 2）、以发布/订阅模型在设备与服务端之间传递状态与指令，支、关键技术：发布/订阅、QoS 等级、断线重连
+- [MQTT 官方站点](https://mqtt.org/) 〔doc · 内置知识点库〕 关联节点：以发布/订阅模型在设备与服务端之间传递状态与指令，支、关键技术：发布/订阅、QoS 等级、断线重连
+- [NetworkX 图算法文档](https://networkx.org/documentation/stable) 〔doc · 内置知识点库〕 关联节点：信息抽取与知识图谱（K11，难度 3）、从非结构化文本中抽取实体、关系与层级，构建无环节点树、关键技术：关键短语抽取、相似度去重、无环树构建
+- [NetworkX 图算法文档](https://networkx.org/documentation/stable/) 〔doc · 内置知识点库〕 关联节点：从非结构化文本中抽取实体、关系与层级，构建无环节点树、关键技术：关键短语抽取、相似度去重、无环树构建
+- [NumPy 官方文档](https://numpy.org/doc/stable) 〔doc · 内置知识点库〕 关联节点：传感器采集与数字信号处理（K26，难度 2）、按采样率读取传感器时序数据，做去噪、滤波、滑动平均与、关键技术：采样与去噪、滑动平均 / Savitzky
+- [NumPy 官方文档](https://numpy.org/doc/stable/) 〔doc · 内置知识点库〕 关联节点：按采样率读取传感器时序数据，做去噪、滤波、滑动平均与
+- [ONNX Runtime 文档](https://onnxruntime.ai/docs) 〔doc · 内置知识点库〕 关联节点：边缘 AI 推理（K28，难度 3）、把轻量模型放在设备侧推理，仅上传结论与告警，降低带宽、关键技术：端侧推理、模型裁剪、本地降级
+- [ONNX Runtime 文档](https://onnxruntime.ai/docs/) 〔doc · 内置知识点库〕 关联节点：把轻量模型放在设备侧推理，仅上传结论与告警，降低带宽、关键技术：端侧推理、模型裁剪、本地降级
+- [OpenAI Function Calling 指南](https://platform.openai.com/docs/guides/function-calling) 〔doc · 内置知识点库〕 关联节点：Function Calling 与工具调用（K02、模型按结构化参数声明选择并调用外部工具，把自然语言意、关键技术：工具注册表、JSON Schema 参数、
+- [PyMuPDF 文档](https://pymupdf.readthedocs.io) 〔doc · 内置知识点库〕 关联节点：文档解析与结构化中间表示（K07，难度 2）、把 PDF/Word/Markdown/HTML/图、关键技术：版面与标题层级识别、中间表示 Block、
+- [python-docx 文档](https://python-docx.readthedocs.io) 〔doc · 内置知识点库〕 关联节点：文档解析与结构化中间表示（K07，难度 2）、把 PDF/Word/Markdown/HTML/图、关键技术：版面与标题层级识别、中间表示 Block、
+- [PyTorch 官方文档](https://pytorch.org/docs/stable/index.html) 〔doc · 内置知识点库〕 关联节点：模型部署与推理加速（K24，难度 3）、通过模型量化、批处理、线程与内存限额把模型放进有限算、关键技术：量化与批处理、Docker 封装、资源限额
+- [scikit-learn 文本特征提取](https://scikit-learn.org/stable/modules/feature_extraction.html) 〔doc · 内置知识点库〕 关联节点：文本切分与 TF-IDF / BM25 检索（K08、按章节或固定窗口切分文本，用词频-逆文档频率或 BM、关键技术：分块与去停用词、TF-IDF 余弦、BM2
+- [scikit-learn 余弦相似度](https://scikit-learn.org/stable/modules/metrics.html) 〔doc · 内置知识点库〕 关联节点：推荐系统与个性化排序（K40，难度 2）、基于内容相似度、热度与用户偏好对候选项排序，冷启动阶、关键技术：内容相似度、冷启动规则、分档推荐
+- [OpenAPI 规范](https://spec.openapis.org/oas/latest.html) 〔doc · 内置知识点库〕 关联节点：接口契约与 OpenAPI 快照（K17，难度 2）、以机器可读契约约束前后端字段，导出接口快照并做版本差、关键技术：OpenAPI/Swagger、Pydan
+- [Raspberry Pi 官方文档](https://www.raspberrypi.com/documentation) 〔doc · 内置知识点库〕 关联节点：嵌入式 Linux 与 C/C++（K25，难度 3、在资源受限设备上做交叉编译、外设驱动与进程管理，强调、关键技术：交叉编译、外设驱动、资源受限编程
+- [Raspberry Pi 官方文档](https://www.raspberrypi.com/documentation/) 〔doc · 内置知识点库〕 关联节点：在资源受限设备上做交叉编译、外设驱动与进程管理，强调、关键技术：交叉编译、外设驱动、资源受限编程
+- [TensorFlow Lite 指南](https://www.tensorflow.org/lite/guide) 〔doc · 内置知识点库〕 关联节点：边缘 AI 推理（K28，难度 3）、把轻量模型放在设备侧推理，仅上传结论与告警，降低带宽、关键技术：端侧推理、模型裁剪、本地降级
+- [RDF 1.1 概念与抽象语法](https://www.w3.org/TR/rdf11-concepts) 〔doc · 内置知识点库〕 关联节点：信息抽取与知识图谱（K11，难度 3）、从非结构化文本中抽取实体、关系与层级，构建无环节点树、关键技术：关键短语抽取、相似度去重、无环树构建
+- [RDF 1.1 概念与抽象语法](https://www.w3.org/TR/rdf11-concepts/) 〔doc · 内置知识点库〕 关联节点：从非结构化文本中抽取实体、关系与层级，构建无环节点树、关键技术：关键短语抽取、相似度去重、无环树构建
+
+## 课程参考项目
+
+- [DebateForge](https://github.com/bingqilin456/DebateForge)（Go + Gin + Eino + Vue 3）
+  - 可借鉴：BYOK 自带模型密钥与加密存储
+  - 可借鉴：SSE 流式输出
+  - 可借鉴：五维雷达与深度复盘报告
+  - 可借鉴：评测集量化评分有效性
+  - 可借鉴：ELO 难度匹配
+- [Bababoi-Learning-Machine](https://github.com/plmt3742/Bababoi-Learning-Machine)（FastAPI + Vue 3 + SQLite/MySQL）
+  - 可借鉴：错题转同类题三段生成
+  - 可借鉴：掌握度追踪与统计
+  - 可借鉴：图片识题与草稿
+  - 可借鉴：LLM_MOCK 离线兜底
+- [Lyceum](https://github.com/skwdng/Lyceum)（Java 17 + Spring Boot 3.3 + Vue 3）
+  - 可借鉴：评分口径可解释（分数/权重/命中依据/原话证据）
+  - 可借鉴：AI 引用护栏与假引用拦截
+  - 可借鉴：盲评表与人工标注回收脚本
+  - 可借鉴：六维能力雷达
+  - 可借鉴：单场 token 预算与模板兜底
+- [Labor-Law-AI-Advisory-System](https://github.com/0623som7/Labor-Law-AI-Advisory-System)（FastAPI + 检索增强问答）
+  - 可借鉴：法条/资料检索增强问答（RAG）
+  - 可借鉴：回答附出处引用与来源溯源
+  - 可借鉴：多轮会话与配置分档
+  - 可借鉴：Docker Compose 部署
+- [genai-mindmap](https://github.com/c3502419401-chen/genai-mindmap)（FastAPI + PostgreSQL + Vue 3 + @vue-flow）
+  - 可借鉴：每个节点带 source_refs 引用角标、可点回原文并高亮
+  - 可借鉴：节点引用覆盖率量化（69.6%–86%）
+  - 可借鉴：三段式生成（骨架→结构→说明）
+  - 可借鉴：思维导图/流程图/鱼骨图三种图型
+  - 可借鉴：撤销栈 50 步与画布内建树
+  - 可借鉴：个性化拆解方式与偏好记忆

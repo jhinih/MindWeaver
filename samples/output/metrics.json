@@ -1,0 +1,31 @@
+{
+  "source": "AI知识点导览.md",
+  "blocks": 320,
+  "params": {
+    "strategy": "rule",
+    "dedup_threshold": 0.85,
+    "layout_iterations": 60,
+    "layer_gap": 150.0,
+    "sibling_gap": 46.0,
+    "shape": "mindmap",
+    "kb_threshold": 0.5
+  },
+  "metrics": {
+    "shape": "mindmap",
+    "node_count": 244,
+    "edge_count": 243,
+    "overlap_pairs": 0,
+    "overlap_rate": 0.0,
+    "crossing_edges": 0,
+    "geometric_crossings": 0,
+    "depth_deviation": 0.0,
+    "canvas_utilization": 0.0839,
+    "reference_node_count": 228,
+    "reference_coverage": 0.9344,
+    "knowledge_node_count": 76,
+    "knowledge_coverage": 0.3115
+  },
+  "merge_log": [],
+  "reference_count": 75,
+  "knowledge_hit_count": 76
+}

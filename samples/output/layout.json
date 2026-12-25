@@ -1,0 +1,3921 @@
+{
+  "nodes": [
+    {
+      "id": "root",
+      "label": "中心主题",
+      "level": 0,
+      "x": 20460.0,
+      "y": 0.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": null,
+      "ref_count": 0,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n1",
+      "label": "AI 知识点导览（含参考链接）",
+      "level": 1,
+      "x": 20460.0,
+      "y": 150.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "root",
+      "ref_count": 0,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n2",
+      "label": "AI智能体与智能工作流",
+      "level": 2,
+      "x": 15111.18,
+      "y": 300.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n1",
+      "ref_count": 0,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n3",
+      "label": "涉及技术：大语言模型API、Agent开发框架、工具",
+      "level": 3,
+      "x": 7503.55,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n2",
+      "ref_count": 0,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n4",
+      "label": "大语言模型推理与提示工程（K01，难度 2）",
+      "level": 3,
+      "x": 7808.01,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n2",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n5",
+      "label": "利用思维链与 ReAct 范式让模型显式给出推理步骤",
+      "level": 4,
+      "x": 1133.82,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n4",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n6",
+      "label": "关键技术：Prompt 模板、Chain-of-Th",
+      "level": 4,
+      "x": 1352.93,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n4",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n7",
+      "label": "关联知识点：K02、K05",
+      "level": 4,
+      "x": 1573.6,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n4",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n8",
+      "label": "Function Calling 与工具调用（K02",
+      "level": 3,
+      "x": 8112.47,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n2",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n9",
+      "label": "模型按结构化参数声明选择并调用外部工具，把自然语言意",
+      "level": 4,
+      "x": 1795.82,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n8",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n10",
+      "label": "关键技术：工具注册表、JSON Schema 参数、",
+      "level": 4,
+      "x": 2019.58,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n8",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n11",
+      "label": "前置知识点：K01",
+      "level": 4,
+      "x": 2244.87,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n8",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n12",
+      "label": "关联知识点：K03、K04",
+      "level": 4,
+      "x": 2471.66,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n8",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n13",
+      "label": "MCP 工具协议（K03，难度 3）",
+      "level": 3,
+      "x": 8416.88,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n2",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n14",
+      "label": "Model Context Protocol 以统一",
+      "level": 4,
+      "x": 2699.95,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n13",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n15",
+      "label": "关键技术：MCP Server/Client、资源与",
+      "level": 4,
+      "x": 2929.71,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n13",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n16",
+      "label": "前置知识点：K02",
+      "level": 4,
+      "x": 3160.93,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n13",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n17",
+      "label": "关联知识点：K05",
+      "level": 4,
+      "x": 3393.59,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n13",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n18",
+      "label": "工作流编排与 DAG 调度（K04，难度 3）",
+      "level": 3,
+      "x": 8721.2,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n2",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n19",
+      "label": "把多步骤任务建模为有向无环图，节点为工具或模型调用，",
+      "level": 4,
+      "x": 3627.66,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n18",
+      "ref_count": 3,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n20",
+      "label": "关键技术：DAG 拓扑排序、状态机持久化、参数化运行",
+      "level": 4,
+      "x": 3863.12,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n18",
+      "ref_count": 3,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n21",
+      "label": "前置知识点：K02",
+      "level": 4,
+      "x": 4088.72,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n18",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n22",
+      "label": "关联知识点：K03、K17",
+      "level": 4,
+      "x": 4281.08,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n18",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n23",
+      "label": "多智能体协作与角色分工（K05，难度 3）",
+      "level": 3,
+      "x": 9025.37,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n2",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n24",
+      "label": "为不同智能体设定角色、流派与发言顺序，通过消息总线与",
+      "level": 4,
+      "x": 4474.56,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n23",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n25",
+      "label": "关键技术：角色画像、回合制消息总线、预算与限流",
+      "level": 4,
+      "x": 4669.15,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n23",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n26",
+      "label": "前置知识点：K01、K04",
+      "level": 4,
+      "x": 4864.88,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n23",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n27",
+      "label": "关联知识点：K39、K41",
+      "level": 4,
+      "x": 5061.74,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n23",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n28",
+      "label": "智能体记忆与上下文管理（K06，难度 3）",
+      "level": 3,
+      "x": 9329.37,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n2",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n29",
+      "label": "区分短期会话上下文与长期记忆，通过摘要、检索与淘汰策",
+      "level": 4,
+      "x": 5259.73,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n28",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n30",
+      "label": "关键技术：会话摘要、记忆检索、上下文窗口控制",
+      "level": 4,
+      "x": 5458.86,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n28",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n31",
+      "label": "前置知识点：K01、K10",
+      "level": 4,
+      "x": 5659.13,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n28",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n32",
+      "label": "关联知识点：K08",
+      "level": 4,
+      "x": 5860.54,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n28",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n33",
+      "label": "智能知识库与信息处理",
+      "level": 2,
+      "x": 16639.42,
+      "y": 300.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n1",
+      "ref_count": 0,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n34",
+      "label": "参考场景：课程知识问答、科研论文阅读与分析、智能文档",
+      "level": 3,
+      "x": 11072.72,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n33",
+      "ref_count": 0,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n35",
+      "label": "文档解析与结构化中间表示（K07，难度 2）",
+      "level": 3,
+      "x": 11348.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n33",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n36",
+      "label": "把 PDF/Word/Markdown/HTML/图",
+      "level": 4,
+      "x": 6063.09,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n35",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n37",
+      "label": "关键技术：版面与标题层级识别、中间表示 Block、",
+      "level": 4,
+      "x": 6266.76,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n35",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n38",
+      "label": "关联知识点：K08、K12、K35",
+      "level": 4,
+      "x": 6471.56,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n35",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n39",
+      "label": "文本切分与 TF-IDF / BM25 检索（K08",
+      "level": 3,
+      "x": 11621.02,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n33",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n40",
+      "label": "按章节或固定窗口切分文本，用词频-逆文档频率或 BM",
+      "level": 4,
+      "x": 6677.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n39",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n41",
+      "label": "关键技术：分块与去停用词、TF-IDF 余弦、BM2",
+      "level": 4,
+      "x": 6884.51,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n39",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n42",
+      "label": "前置知识点：K07",
+      "level": 4,
+      "x": 7092.65,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n39",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n43",
+      "label": "关联知识点：K09、K10",
+      "level": 4,
+      "x": 7301.88,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n39",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n44",
+      "label": "向量嵌入与语义检索（K09，难度 3）",
+      "level": 3,
+      "x": 11891.64,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n33",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n45",
+      "label": "把文本映射为向量并用近似最近邻检索语义相近片段，弥补",
+      "level": 4,
+      "x": 7512.19,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n44",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n46",
+      "label": "关键技术：嵌入模型、向量库、近似最近邻",
+      "level": 4,
+      "x": 7723.58,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n44",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n47",
+      "label": "前置知识点：K08",
+      "level": 4,
+      "x": 7936.02,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n44",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n48",
+      "label": "关联知识点：K10、K34",
+      "level": 4,
+      "x": 8149.52,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n44",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n49",
+      "label": "RAG 检索增强生成（K10，难度 3）",
+      "level": 3,
+      "x": 12158.29,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n33",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n50",
+      "label": "先检索资料再把命中片段连同问题交给模型，使回答有据可",
+      "level": 4,
+      "x": 8364.04,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n49",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n51",
+      "label": "关键技术：检索—重排—生成链路、引用标注、无模型降级",
+      "level": 4,
+      "x": 8579.59,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n49",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n52",
+      "label": "前置知识点：K08、K09",
+      "level": 4,
+      "x": 8796.15,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n49",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n53",
+      "label": "关联知识点：K12、K38",
+      "level": 4,
+      "x": 9013.69,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n49",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n54",
+      "label": "信息抽取与知识图谱（K11，难度 3）",
+      "level": 3,
+      "x": 12424.91,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n33",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n55",
+      "label": "从非结构化文本中抽取实体、关系与层级，构建无环节点树",
+      "level": 4,
+      "x": 9232.21,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n54",
+      "ref_count": 4,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n56",
+      "label": "关键技术：关键短语抽取、相似度去重、无环树构建",
+      "level": 4,
+      "x": 9451.68,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n54",
+      "ref_count": 4,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n57",
+      "label": "前置知识点：K07、K08",
+      "level": 4,
+      "x": 9672.09,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n54",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n58",
+      "label": "关联知识点：K12、K31",
+      "level": 4,
+      "x": 9893.43,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n54",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n59",
+      "label": "引用溯源与可核验生成（K12，难度 2）",
+      "level": 3,
+      "x": 12691.48,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n33",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n60",
+      "label": "为每个生成节点挂 source_refs（来源+引文",
+      "level": 4,
+      "x": 10115.68,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n59",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n61",
+      "label": "关键技术：source_refs 数据结构、字符区间",
+      "level": 4,
+      "x": 10338.81,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n59",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n62",
+      "label": "前置知识点：K07",
+      "level": 4,
+      "x": 10562.81,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n59",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n63",
+      "label": "关联知识点：K10、K42",
+      "level": 4,
+      "x": 10787.66,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n59",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n64",
+      "label": "AI赋能软件工程",
+      "level": 2,
+      "x": 18167.65,
+      "y": 300.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n1",
+      "ref_count": 0,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n65",
+      "label": "涉及技术：代码理解与生成、静态代码分析、自动化测试、",
+      "level": 3,
+      "x": 14534.55,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n64",
+      "ref_count": 0,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n66",
+      "label": "代码静态分析与 AST（K13，难度 2）",
+      "level": 3,
+      "x": 14784.84,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n64",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n67",
+      "label": "在不执行代码的前提下解析抽象语法树，检查语法、依赖导",
+      "level": 4,
+      "x": 11053.53,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n66",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n68",
+      "label": "关键技术：ast.parse、依赖导入探测、语法与结",
+      "level": 4,
+      "x": 11251.26,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n66",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n69",
+      "label": "关联知识点：K16、K18",
+      "level": 4,
+      "x": 11440.26,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n66",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n70",
+      "label": "自动化测试用例生成（K14，难度 2）",
+      "level": 3,
+      "x": 15034.77,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n64",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n71",
+      "label": "由需求、错题或知识点模板批量生成测试用例与同类练习，",
+      "level": 4,
+      "x": 11628.46,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n70",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n72",
+      "label": "关键技术：用例模板、参数化测试、回归验证",
+      "level": 4,
+      "x": 11817.37,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n70",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n73",
+      "label": "前置知识点：K13",
+      "level": 4,
+      "x": 12007.0,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n70",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n74",
+      "label": "关联知识点：K37、K42",
+      "level": 4,
+      "x": 12197.33,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n70",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n75",
+      "label": "日志分析与异常诊断（K15，难度 2）",
+      "level": 3,
+      "x": 15289.48,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n64",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n76",
+      "label": "结构化记录任务轨迹、工具调用与异常分类，按失败类型做",
+      "level": 4,
+      "x": 12388.36,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n75",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n77",
+      "label": "关键技术：结构化日志、失败分类、重试与止损",
+      "level": 4,
+      "x": 12580.09,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n75",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n78",
+      "label": "前置知识点：K13",
+      "level": 4,
+      "x": 12772.52,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n75",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n79",
+      "label": "关联知识点：K18",
+      "level": 4,
+      "x": 12965.62,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n75",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n80",
+      "label": "代码仓库体检与依赖探测（K16，难度 3）",
+      "level": 3,
+      "x": 15544.18,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n64",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n81",
+      "label": "识别项目语言、目录形态、依赖清单与测试入口，自动执行",
+      "level": 4,
+      "x": 13159.41,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n80",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n82",
+      "label": "关键技术：目录与依赖探测、冒烟检查、重型依赖熔断",
+      "level": 4,
+      "x": 13353.86,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n80",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n83",
+      "label": "前置知识点：K13",
+      "level": 4,
+      "x": 13548.98,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n80",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n84",
+      "label": "关联知识点：K17",
+      "level": 4,
+      "x": 13744.76,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n80",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n85",
+      "label": "接口契约与 OpenAPI 快照（K17，难度 2）",
+      "level": 3,
+      "x": 15798.89,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n64",
+      "ref_count": 3,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n86",
+      "label": "以机器可读契约约束前后端字段，导出接口快照并做版本差",
+      "level": 4,
+      "x": 13941.18,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n85",
+      "ref_count": 3,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n87",
+      "label": "关键技术：OpenAPI/Swagger、Pydan",
+      "level": 4,
+      "x": 14138.24,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n85",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n88",
+      "label": "前置知识点：K04",
+      "level": 4,
+      "x": 14335.93,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n85",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n89",
+      "label": "关联知识点：K18",
+      "level": 4,
+      "x": 14534.25,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n85",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n90",
+      "label": "CI/CD 与文档断言一致性（K18，难度 3）",
+      "level": 3,
+      "x": 16053.6,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n64",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n91",
+      "label": "把 lint、测试、构建、文档断言与接口快照检查串进",
+      "level": 4,
+      "x": 14733.17,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n90",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n92",
+      "label": "关键技术：流水线门禁、文档—代码对表、构建产物校验",
+      "level": 4,
+      "x": 14932.69,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n90",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n93",
+      "label": "前置知识点：K14、K17",
+      "level": 4,
+      "x": 15132.81,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n90",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n94",
+      "label": "关联知识点：K42",
+      "level": 4,
+      "x": 15333.5,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n90",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n95",
+      "label": "计算机视觉与智能感知",
+      "level": 2,
+      "x": 19695.88,
+      "y": 300.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n1",
+      "ref_count": 0,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n96",
+      "label": "涉及技术：数字图像处理、深度学习、目标检测与跟踪、特",
+      "level": 3,
+      "x": 17956.96,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n95",
+      "ref_count": 0,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n97",
+      "label": "数字图像处理基础（K19，难度 1）",
+      "level": 3,
+      "x": 18174.02,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n95",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n98",
+      "label": "是视频抽帧、图像去噪、透视标定与可视化渲染的公共基础",
+      "level": 4,
+      "x": 15997.78,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n97",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n99",
+      "label": "关键技术：OpenCV、图像变换、阈值与形态学",
+      "level": 4,
+      "x": 16185.71,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n97",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n100",
+      "label": "关联知识点：K22、K35",
+      "level": 4,
+      "x": 16373.91,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n97",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n101",
+      "label": "目标检测（YOLO 系列）（K20，难度 3）",
+      "level": 3,
+      "x": 18396.89,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n95",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n102",
+      "label": "以单阶段检测网络输出目标框与置信度，轻量模型可在 C",
+      "level": 4,
+      "x": 16562.38,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n101",
+      "ref_count": 3,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n103",
+      "label": "关键技术：检测框与置信度、场景微调、mAP / 召回",
+      "level": 4,
+      "x": 16751.12,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n101",
+      "ref_count": 3,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n104",
+      "label": "前置知识点：K19",
+      "level": 4,
+      "x": 16940.13,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n101",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n105",
+      "label": "关联知识点：K21、K24",
+      "level": 4,
+      "x": 17129.4,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n101",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n106",
+      "label": "多目标跟踪与 ID 保持（K21，难度 3）",
+      "level": 3,
+      "x": 18651.59,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n95",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n107",
+      "label": "以卡尔曼运动预测加匈牙利匹配关联跨帧检测框，处理遮挡",
+      "level": 4,
+      "x": 17318.92,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n106",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n108",
+      "label": "关键技术：卡尔曼预测、匈牙利匹配、ID Switch",
+      "level": 4,
+      "x": 17508.69,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n106",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n109",
+      "label": "前置知识点：K20",
+      "level": 4,
+      "x": 17698.71,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n106",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n110",
+      "label": "关联知识点：K22",
+      "level": 4,
+      "x": 17888.97,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n106",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n111",
+      "label": "透视变换与坐标标定（K22，难度 2）",
+      "level": 3,
+      "x": 18906.3,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n95",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n112",
+      "label": "通过四点透视变换把图像像素坐标映射到平面坐标，完成像",
+      "level": 4,
+      "x": 18079.47,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n111",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n113",
+      "label": "关键技术：四点透视变换、单应性矩阵、距离标定",
+      "level": 4,
+      "x": 18270.2,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n111",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n114",
+      "label": "前置知识点：K19",
+      "level": 4,
+      "x": 18461.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n111",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n115",
+      "label": "关联知识点：K21",
+      "level": 4,
+      "x": 18652.35,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n111",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n116",
+      "label": "人体姿态估计（K23，难度 3）",
+      "level": 3,
+      "x": 19161.0,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n95",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n117",
+      "label": "从图像或视频中定位人体关键点并连成骨架，用于动作识别",
+      "level": 4,
+      "x": 18885.64,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n116",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n118",
+      "label": "关键技术：关键点检测、骨架连接、时序平滑",
+      "level": 4,
+      "x": 19071.64,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n116",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n119",
+      "label": "前置知识点：K20",
+      "level": 4,
+      "x": 19257.64,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n116",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n120",
+      "label": "关联知识点：K26",
+      "level": 4,
+      "x": 19443.64,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n116",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n121",
+      "label": "模型部署与推理加速（K24，难度 3）",
+      "level": 3,
+      "x": 19415.71,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n95",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n122",
+      "label": "通过模型量化、批处理、线程与内存限额把模型放进有限算",
+      "level": 4,
+      "x": 19629.64,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n121",
+      "ref_count": 3,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n123",
+      "label": "关键技术：量化与批处理、Docker 封装、资源限额",
+      "level": 4,
+      "x": 19815.64,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n121",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n124",
+      "label": "前置知识点：K20",
+      "level": 4,
+      "x": 20001.64,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n121",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n125",
+      "label": "关联知识点：K28",
+      "level": 4,
+      "x": 20187.64,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n121",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n126",
+      "label": "智能嵌入式与物联网应用",
+      "level": 2,
+      "x": 21224.12,
+      "y": 300.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n1",
+      "ref_count": 0,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n127",
+      "label": "涉及技术：C/C++、嵌入式Linux、物联网通信、",
+      "level": 3,
+      "x": 21402.56,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n126",
+      "ref_count": 0,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n128",
+      "label": "嵌入式 Linux 与 C/C++（K25，难度 3",
+      "level": 3,
+      "x": 21588.56,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n126",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n129",
+      "label": "在资源受限设备上做交叉编译、外设驱动与进程管理，强调",
+      "level": 4,
+      "x": 20918.59,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n128",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n130",
+      "label": "关键技术：交叉编译、外设驱动、资源受限编程",
+      "level": 4,
+      "x": 21104.59,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n128",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n131",
+      "label": "关联知识点：K28",
+      "level": 4,
+      "x": 21290.59,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n128",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n132",
+      "label": "传感器采集与数字信号处理（K26，难度 2）",
+      "level": 3,
+      "x": 21774.56,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n126",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n133",
+      "label": "按采样率读取传感器时序数据，做去噪、滤波、滑动平均与",
+      "level": 4,
+      "x": 21476.59,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n132",
+      "ref_count": 3,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n134",
+      "label": "关键技术：采样与去噪、滑动平均 / Savitzky",
+      "level": 4,
+      "x": 21662.59,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n132",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n135",
+      "label": "前置知识点：K19",
+      "level": 4,
+      "x": 21848.59,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n132",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n136",
+      "label": "关联知识点：K23、K30",
+      "level": 4,
+      "x": 22034.59,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n132",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n137",
+      "label": "MQTT 与物联网通信（K27，难度 2）",
+      "level": 3,
+      "x": 22013.7,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n126",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n138",
+      "label": "以发布/订阅模型在设备与服务端之间传递状态与指令，支",
+      "level": 4,
+      "x": 22267.8,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n137",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n139",
+      "label": "关键技术：发布/订阅、QoS 等级、断线重连",
+      "level": 4,
+      "x": 22453.8,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n137",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n140",
+      "label": "前置知识点：K25",
+      "level": 4,
+      "x": 22639.8,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n137",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n141",
+      "label": "关联知识点：K30",
+      "level": 4,
+      "x": 22825.8,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n137",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n142",
+      "label": "边缘 AI 推理（K28，难度 3）",
+      "level": 3,
+      "x": 22268.41,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n126",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n143",
+      "label": "把轻量模型放在设备侧推理，仅上传结论与告警，降低带宽",
+      "level": 4,
+      "x": 23011.8,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n142",
+      "ref_count": 3,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n144",
+      "label": "关键技术：端侧推理、模型裁剪、本地降级",
+      "level": 4,
+      "x": 23197.8,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n142",
+      "ref_count": 3,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n145",
+      "label": "前置知识点：K24、K25",
+      "level": 4,
+      "x": 23383.8,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n142",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n146",
+      "label": "关联知识点：K27",
+      "level": 4,
+      "x": 23569.8,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n142",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n147",
+      "label": "音视频流处理（K29，难度 2）",
+      "level": 3,
+      "x": 22523.11,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n126",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n148",
+      "label": "完成视频解码、抽帧、编码与推流，按关键帧或固定间隔取",
+      "level": 4,
+      "x": 23755.8,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n147",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n149",
+      "label": "关键技术：解码与抽帧、时间戳同步、格式兼容",
+      "level": 4,
+      "x": 23941.8,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n147",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n150",
+      "label": "前置知识点：K19",
+      "level": 4,
+      "x": 24127.8,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n147",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n151",
+      "label": "关联知识点：K30",
+      "level": 4,
+      "x": 24313.8,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n147",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n152",
+      "label": "实时监测与告警闭环（K30，难度 2）",
+      "level": 3,
+      "x": 22777.82,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n126",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n153",
+      "label": "把采集、判定、告警与处置记录串成闭环，规则判定与证据",
+      "level": 4,
+      "x": 24499.8,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n152",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n154",
+      "label": "关键技术：规则引擎、证据留痕、告警分级",
+      "level": 4,
+      "x": 24685.8,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n152",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n155",
+      "label": "前置知识点：K27、K29",
+      "level": 4,
+      "x": 24871.8,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n152",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n156",
+      "label": "关联知识点：K15",
+      "level": 4,
+      "x": 25057.8,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n152",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n157",
+      "label": "多模态智能与生成式应用",
+      "level": 2,
+      "x": 22720.51,
+      "y": 300.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n1",
+      "ref_count": 0,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n158",
+      "label": "参考场景：视觉与语音交互助手、AI图像生成与编辑、视",
+      "level": 3,
+      "x": 24732.68,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n157",
+      "ref_count": 0,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n159",
+      "label": "Transformer 与注意力机制（K31，难度 ",
+      "level": 3,
+      "x": 24918.68,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n157",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n160",
+      "label": "自注意力按相关性加权聚合序列信息，是当代语言与多模态",
+      "level": 4,
+      "x": 25717.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n159",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n161",
+      "label": "关键技术：自注意力、位置编码、上下文窗口",
+      "level": 4,
+      "x": 25903.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n159",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n162",
+      "label": "关联知识点：K34、K06",
+      "level": 4,
+      "x": 26089.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n159",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n163",
+      "label": "语音识别与合成（K32，难度 3）",
+      "level": 3,
+      "x": 25104.68,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n157",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n164",
+      "label": "语音输入需支持转写校对与不支持时的键盘回退，并对语音",
+      "level": 4,
+      "x": 26275.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n163",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n165",
+      "label": "关键技术：ASR 转写、TTS 合成、能力回退",
+      "level": 4,
+      "x": 26461.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n163",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n166",
+      "label": "关联知识点：K35、K36",
+      "level": 4,
+      "x": 26647.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n163",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n167",
+      "label": "扩散模型与图像生成（K33，难度 3）",
+      "level": 3,
+      "x": 25290.68,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n157",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n168",
+      "label": "通过逐步去噪从噪声生成图像，支持文生图与图生图",
+      "level": 4,
+      "x": 26833.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n167",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n169",
+      "label": "关键技术：去噪扩散、采样调度、种子复现",
+      "level": 4,
+      "x": 27019.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n167",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n170",
+      "label": "前置知识点：K31",
+      "level": 4,
+      "x": 27205.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n167",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n171",
+      "label": "关联知识点：K34",
+      "level": 4,
+      "x": 27391.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n167",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n172",
+      "label": "图文对齐与 CLIP（K34，难度 3）",
+      "level": 3,
+      "x": 25528.64,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n157",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n173",
+      "label": "把图像与文本映射到同一语义空间，支持以文搜图与跨模态",
+      "level": 4,
+      "x": 27577.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n172",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n174",
+      "label": "关键技术：对比学习、共享嵌入空间、跨模态检索",
+      "level": 4,
+      "x": 27763.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n172",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n175",
+      "label": "前置知识点：K09、K31",
+      "level": 4,
+      "x": 27949.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n172",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n176",
+      "label": "关联知识点：K09",
+      "level": 4,
+      "x": 28135.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n172",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n177",
+      "label": "多模态文档解析与 OCR（K35，难度 2）",
+      "level": 3,
+      "x": 25783.34,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n157",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n178",
+      "label": "对扫描件与图片做文字识别、版面分析与题目切分，再并入",
+      "level": 4,
+      "x": 28321.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n177",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n179",
+      "label": "关键技术：OCR 识别、版面分析、逐条确认",
+      "level": 4,
+      "x": 28507.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n177",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n180",
+      "label": "前置知识点：K07、K19",
+      "level": 4,
+      "x": 28693.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n177",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n181",
+      "label": "关联知识点：K07",
+      "level": 4,
+      "x": 28879.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n177",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n182",
+      "label": "实时流式交互（SSE / WebSocket）（K3",
+      "level": 3,
+      "x": 26038.05,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n157",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n183",
+      "label": "以服务端推送或全双工通道把中间结果逐帧送达界面，需处",
+      "level": 4,
+      "x": 29065.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n182",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n184",
+      "label": "关键技术：SSE 流式帧、WebSocket、断流回",
+      "level": 4,
+      "x": 29251.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n182",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n185",
+      "label": "前置知识点：K17",
+      "level": 4,
+      "x": 29437.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n182",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n186",
+      "label": "关联知识点：K30",
+      "level": 4,
+      "x": 29623.48,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n182",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n187",
+      "label": "AI+行业与创意应用",
+      "level": 2,
+      "x": 24248.74,
+      "y": 300.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n1",
+      "ref_count": 0,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n188",
+      "label": "参考场景：个性化学习辅助、智能求职与模拟面试、AI游",
+      "level": 3,
+      "x": 28031.12,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n187",
+      "ref_count": 0,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n189",
+      "label": "个性化学习与掌握度追踪（K37，难度 2）",
+      "level": 3,
+      "x": 28217.12,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n187",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n190",
+      "label": "把知识点拆成可练习单元，记录作答与掌握状态，生成同类",
+      "level": 4,
+      "x": 30114.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n189",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n191",
+      "label": "关键技术：知识点画像、同类题生成、掌握度统计",
+      "level": 4,
+      "x": 30300.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n189",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n192",
+      "label": "前置知识点：K14",
+      "level": 4,
+      "x": 30486.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n189",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n193",
+      "label": "关联知识点：K39、K42",
+      "level": 4,
+      "x": 30672.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n189",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n194",
+      "label": "智能问答与资料咨询（K38，难度 2）",
+      "level": 3,
+      "x": 28445.02,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n187",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n195",
+      "label": "面向专业知识或多源资料提供问答与摘要，回答需附出处并",
+      "level": 4,
+      "x": 30858.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n194",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n196",
+      "label": "关键技术：检索增强问答、出处引用、离线兜底",
+      "level": 4,
+      "x": 31044.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n194",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n197",
+      "label": "前置知识点：K10",
+      "level": 4,
+      "x": 31230.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n194",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n198",
+      "label": "关联知识点：K12",
+      "level": 4,
+      "x": 31416.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n194",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n199",
+      "label": "ELO 评分与能力画像雷达（K39，难度 2）",
+      "level": 3,
+      "x": 28699.72,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n187",
+      "ref_count": 3,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n200",
+      "label": "用 ELO 动态匹配难度、用多维雷达呈现能力分布，并",
+      "level": 4,
+      "x": 31602.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n199",
+      "ref_count": 3,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n201",
+      "label": "关键技术：ELO 分级、多维雷达、评分口径可解释",
+      "level": 4,
+      "x": 31788.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n199",
+      "ref_count": 3,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n202",
+      "label": "前置知识点：K42",
+      "level": 4,
+      "x": 31974.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n199",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n203",
+      "label": "关联知识点：K05、K37",
+      "level": 4,
+      "x": 32160.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n199",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n204",
+      "label": "推荐系统与个性化排序（K40，难度 2）",
+      "level": 3,
+      "x": 28954.43,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n187",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n205",
+      "label": "基于内容相似度、热度与用户偏好对候选项排序，冷启动阶",
+      "level": 4,
+      "x": 32346.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n204",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n206",
+      "label": "关键技术：内容相似度、冷启动规则、分档推荐",
+      "level": 4,
+      "x": 32532.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n204",
+      "ref_count": 1,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n207",
+      "label": "前置知识点：K08",
+      "level": 4,
+      "x": 32718.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n204",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n208",
+      "label": "关联知识点：K37",
+      "level": 4,
+      "x": 32904.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n204",
+      "ref_count": 1,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n209",
+      "label": "AI 角色、辩论与剧情生成（K41，难度 3）",
+      "level": 3,
+      "x": 29209.13,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n187",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n210",
+      "label": "为角色设定立场与流派，按赛制或剧本推进回合，生成发言",
+      "level": 4,
+      "x": 33090.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n209",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n211",
+      "label": "关键技术：角色流派、回合赛制、引用护栏",
+      "level": 4,
+      "x": 33276.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n209",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n212",
+      "label": "前置知识点：K05、K12",
+      "level": 4,
+      "x": 33462.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n209",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n213",
+      "label": "关联知识点：K05",
+      "level": 4,
+      "x": 33648.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n209",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n214",
+      "label": "评测集与量化有效性验证（K42，难度 2）",
+      "level": 3,
+      "x": 29463.84,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n187",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n215",
+      "label": "构建人工标注小样本与盲评表，用准确率、一致率、覆盖率",
+      "level": 4,
+      "x": 33834.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n214",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n216",
+      "label": "关键技术：人工标注评测集、一致率与漂移、报告导出",
+      "level": 4,
+      "x": 34020.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n214",
+      "ref_count": 2,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n217",
+      "label": "前置知识点：K14",
+      "level": 4,
+      "x": 34206.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n214",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n218",
+      "label": "关联知识点：K18、K39",
+      "level": 4,
+      "x": 34392.16,
+      "y": 600.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n214",
+      "ref_count": 2,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n219",
+      "label": "课程参考项目",
+      "level": 2,
+      "x": 25808.82,
+      "y": 300.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n1",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n220",
+      "label": "可借鉴：BYOK 自带模型密钥与加密存储",
+      "level": 3,
+      "x": 31488.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n221",
+      "label": "可借鉴：SSE 流式输出",
+      "level": 3,
+      "x": 31674.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n222",
+      "label": "可借鉴：五维雷达与深度复盘报告",
+      "level": 3,
+      "x": 31860.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n223",
+      "label": "可借鉴：评测集量化评分有效性",
+      "level": 3,
+      "x": 32046.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n224",
+      "label": "可借鉴：ELO 难度匹配",
+      "level": 3,
+      "x": 32232.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n225",
+      "label": "可借鉴：错题转同类题三段生成",
+      "level": 3,
+      "x": 32418.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n226",
+      "label": "可借鉴：掌握度追踪与统计",
+      "level": 3,
+      "x": 32604.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n227",
+      "label": "可借鉴：图片识题与草稿",
+      "level": 3,
+      "x": 32790.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n228",
+      "label": "可借鉴：LLM_MOCK 离线兜底",
+      "level": 3,
+      "x": 32976.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n229",
+      "label": "可借鉴：评分口径可解释（分数/权重/命中依据/原话证",
+      "level": 3,
+      "x": 33162.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 7,
+      "knowledge_count": 1
+    },
+    {
+      "id": "n230",
+      "label": "可借鉴：AI 引用护栏与假引用拦截",
+      "level": 3,
+      "x": 33348.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n231",
+      "label": "可借鉴：盲评表与人工标注回收脚本",
+      "level": 3,
+      "x": 33534.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n232",
+      "label": "可借鉴：六维能力雷达",
+      "level": 3,
+      "x": 33720.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n233",
+      "label": "可借鉴：单场 token 预算与模板兜底",
+      "level": 3,
+      "x": 33906.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n234",
+      "label": "可借鉴：法条/资料检索增强问答（RAG）",
+      "level": 3,
+      "x": 34092.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n235",
+      "label": "可借鉴：回答附出处引用与来源溯源",
+      "level": 3,
+      "x": 34278.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n236",
+      "label": "可借鉴：多轮会话与配置分档",
+      "level": 3,
+      "x": 34464.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n237",
+      "label": "可借鉴：Docker Compose 部署",
+      "level": 3,
+      "x": 34650.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n238",
+      "label": "可借鉴：每个节点带 source_refs 引用角标",
+      "level": 3,
+      "x": 34836.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n239",
+      "label": "可借鉴：节点引用覆盖率量化（69.6%–86%）",
+      "level": 3,
+      "x": 35022.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n240",
+      "label": "可借鉴：三段式生成（骨架→结构→说明）",
+      "level": 3,
+      "x": 35208.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n241",
+      "label": "可借鉴：思维导图/流程图/鱼骨图三种图型",
+      "level": 3,
+      "x": 35394.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n242",
+      "label": "可借鉴：撤销栈 50 步与画布内建树",
+      "level": 3,
+      "x": 35580.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    },
+    {
+      "id": "n243",
+      "label": "可借鉴：个性化拆解方式与偏好记忆",
+      "level": 3,
+      "x": 35766.87,
+      "y": 450.0,
+      "width": 168.0,
+      "height": 46.0,
+      "parent": "n219",
+      "ref_count": 5,
+      "knowledge_count": 0
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "n1"
+    },
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n2",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "from": "n4",
+      "to": "n6"
+    },
+    {
+      "from": "n4",
+      "to": "n7"
+    },
+    {
+      "from": "n2",
+      "to": "n8"
+    },
+    {
+      "from": "n8",
+      "to": "n9"
+    },
+    {
+      "from": "n8",
+      "to": "n10"
+    },
+    {
+      "from": "n8",
+      "to": "n11"
+    },
+    {
+      "from": "n8",
+      "to": "n12"
+    },
+    {
+      "from": "n2",
+      "to": "n13"
+    },
+    {
+      "from": "n13",
+      "to": "n14"
+    },
+    {
+      "from": "n13",
+      "to": "n15"
+    },
+    {
+      "from": "n13",
+      "to": "n16"
+    },
+    {
+      "from": "n13",
+      "to": "n17"
+    },
+    {
+      "from": "n2",
+      "to": "n18"
+    },
+    {
+      "from": "n18",
+      "to": "n19"
+    },
+    {
+      "from": "n18",
+      "to": "n20"
+    },
+    {
+      "from": "n18",
+      "to": "n21"
+    },
+    {
+      "from": "n18",
+      "to": "n22"
+    },
+    {
+      "from": "n2",
+      "to": "n23"
+    },
+    {
+      "from": "n23",
+      "to": "n24"
+    },
+    {
+      "from": "n23",
+      "to": "n25"
+    },
+    {
+      "from": "n23",
+      "to": "n26"
+    },
+    {
+      "from": "n23",
+      "to": "n27"
+    },
+    {
+      "from": "n2",
+      "to": "n28"
+    },
+    {
+      "from": "n28",
+      "to": "n29"
+    },
+    {
+      "from": "n28",
+      "to": "n30"
+    },
+    {
+      "from": "n28",
+      "to": "n31"
+    },
+    {
+      "from": "n28",
+      "to": "n32"
+    },
+    {
+      "from": "n1",
+      "to": "n33"
+    },
+    {
+      "from": "n33",
+      "to": "n34"
+    },
+    {
+      "from": "n33",
+      "to": "n35"
+    },
+    {
+      "from": "n35",
+      "to": "n36"
+    },
+    {
+      "from": "n35",
+      "to": "n37"
+    },
+    {
+      "from": "n35",
+      "to": "n38"
+    },
+    {
+      "from": "n33",
+      "to": "n39"
+    },
+    {
+      "from": "n39",
+      "to": "n40"
+    },
+    {
+      "from": "n39",
+      "to": "n41"
+    },
+    {
+      "from": "n39",
+      "to": "n42"
+    },
+    {
+      "from": "n39",
+      "to": "n43"
+    },
+    {
+      "from": "n33",
+      "to": "n44"
+    },
+    {
+      "from": "n44",
+      "to": "n45"
+    },
+    {
+      "from": "n44",
+      "to": "n46"
+    },
+    {
+      "from": "n44",
+      "to": "n47"
+    },
+    {
+      "from": "n44",
+      "to": "n48"
+    },
+    {
+      "from": "n33",
+      "to": "n49"
+    },
+    {
+      "from": "n49",
+      "to": "n50"
+    },
+    {
+      "from": "n49",
+      "to": "n51"
+    },
+    {
+      "from": "n49",
+      "to": "n52"
+    },
+    {
+      "from": "n49",
+      "to": "n53"
+    },
+    {
+      "from": "n33",
+      "to": "n54"
+    },
+    {
+      "from": "n54",
+      "to": "n55"
+    },
+    {
+      "from": "n54",
+      "to": "n56"
+    },
+    {
+      "from": "n54",
+      "to": "n57"
+    },
+    {
+      "from": "n54",
+      "to": "n58"
+    },
+    {
+      "from": "n33",
+      "to": "n59"
+    },
+    {
+      "from": "n59",
+      "to": "n60"
+    },
+    {
+      "from": "n59",
+      "to": "n61"
+    },
+    {
+      "from": "n59",
+      "to": "n62"
+    },
+    {
+      "from": "n59",
+      "to": "n63"
+    },
+    {
+      "from": "n1",
+      "to": "n64"
+    },
+    {
+      "from": "n64",
+      "to": "n65"
+    },
+    {
+      "from": "n64",
+      "to": "n66"
+    },
+    {
+      "from": "n66",
+      "to": "n67"
+    },
+    {
+      "from": "n66",
+      "to": "n68"
+    },
+    {
+      "from": "n66",
+      "to": "n69"
+    },
+    {
+      "from": "n64",
+      "to": "n70"
+    },
+    {
+      "from": "n70",
+      "to": "n71"
+    },
+    {
+      "from": "n70",
+      "to": "n72"
+    },
+    {
+      "from": "n70",
+      "to": "n73"
+    },
+    {
+      "from": "n70",
+      "to": "n74"
+    },
+    {
+      "from": "n64",
+      "to": "n75"
+    },
+    {
+      "from": "n75",
+      "to": "n76"
+    },
+    {
+      "from": "n75",
+      "to": "n77"
+    },
+    {
+      "from": "n75",
+      "to": "n78"
+    },
+    {
+      "from": "n75",
+      "to": "n79"
+    },
+    {
+      "from": "n64",
+      "to": "n80"
+    },
+    {
+      "from": "n80",
+      "to": "n81"
+    },
+    {
+      "from": "n80",
+      "to": "n82"
+    },
+    {
+      "from": "n80",
+      "to": "n83"
+    },
+    {
+      "from": "n80",
+      "to": "n84"
+    },
+    {
+      "from": "n64",
+      "to": "n85"
+    },
+    {
+      "from": "n85",
+      "to": "n86"
+    },
+    {
+      "from": "n85",
+      "to": "n87"
+    },
+    {
+      "from": "n85",
+      "to": "n88"
+    },
+    {
+      "from": "n85",
+      "to": "n89"
+    },
+    {
+      "from": "n64",
+      "to": "n90"
+    },
+    {
+      "from": "n90",
+      "to": "n91"
+    },
+    {
+      "from": "n90",
+      "to": "n92"
+    },
+    {
+      "from": "n90",
+      "to": "n93"
+    },
+    {
+      "from": "n90",
+      "to": "n94"
+    },
+    {
+      "from": "n1",
+      "to": "n95"
+    },
+    {
+      "from": "n95",
+      "to": "n96"
+    },
+    {
+      "from": "n95",
+      "to": "n97"
+    },
+    {
+      "from": "n97",
+      "to": "n98"
+    },
+    {
+      "from": "n97",
+      "to": "n99"
+    },
+    {
+      "from": "n97",
+      "to": "n100"
+    },
+    {
+      "from": "n95",
+      "to": "n101"
+    },
+    {
+      "from": "n101",
+      "to": "n102"
+    },
+    {
+      "from": "n101",
+      "to": "n103"
+    },
+    {
+      "from": "n101",
+      "to": "n104"
+    },
+    {
+      "from": "n101",
+      "to": "n105"
+    },
+    {
+      "from": "n95",
+      "to": "n106"
+    },
+    {
+      "from": "n106",
+      "to": "n107"
+    },
+    {
+      "from": "n106",
+      "to": "n108"
+    },
+    {
+      "from": "n106",
+      "to": "n109"
+    },
+    {
+      "from": "n106",
+      "to": "n110"
+    },
+    {
+      "from": "n95",
+      "to": "n111"
+    },
+    {
+      "from": "n111",
+      "to": "n112"
+    },
+    {
+      "from": "n111",
+      "to": "n113"
+    },
+    {
+      "from": "n111",
+      "to": "n114"
+    },
+    {
+      "from": "n111",
+      "to": "n115"
+    },
+    {
+      "from": "n95",
+      "to": "n116"
+    },
+    {
+      "from": "n116",
+      "to": "n117"
+    },
+    {
+      "from": "n116",
+      "to": "n118"
+    },
+    {
+      "from": "n116",
+      "to": "n119"
+    },
+    {
+      "from": "n116",
+      "to": "n120"
+    },
+    {
+      "from": "n95",
+      "to": "n121"
+    },
+    {
+      "from": "n121",
+      "to": "n122"
+    },
+    {
+      "from": "n121",
+      "to": "n123"
+    },
+    {
+      "from": "n121",
+      "to": "n124"
+    },
+    {
+      "from": "n121",
+      "to": "n125"
+    },
+    {
+      "from": "n1",
+      "to": "n126"
+    },
+    {
+      "from": "n126",
+      "to": "n127"
+    },
+    {
+      "from": "n126",
+      "to": "n128"
+    },
+    {
+      "from": "n128",
+      "to": "n129"
+    },
+    {
+      "from": "n128",
+      "to": "n130"
+    },
+    {
+      "from": "n128",
+      "to": "n131"
+    },
+    {
+      "from": "n126",
+      "to": "n132"
+    },
+    {
+      "from": "n132",
+      "to": "n133"
+    },
+    {
+      "from": "n132",
+      "to": "n134"
+    },
+    {
+      "from": "n132",
+      "to": "n135"
+    },
+    {
+      "from": "n132",
+      "to": "n136"
+    },
+    {
+      "from": "n126",
+      "to": "n137"
+    },
+    {
+      "from": "n137",
+      "to": "n138"
+    },
+    {
+      "from": "n137",
+      "to": "n139"
+    },
+    {
+      "from": "n137",
+      "to": "n140"
+    },
+    {
+      "from": "n137",
+      "to": "n141"
+    },
+    {
+      "from": "n126",
+      "to": "n142"
+    },
+    {
+      "from": "n142",
+      "to": "n143"
+    },
+    {
+      "from": "n142",
+      "to": "n144"
+    },
+    {
+      "from": "n142",
+      "to": "n145"
+    },
+    {
+      "from": "n142",
+      "to": "n146"
+    },
+    {
+      "from": "n126",
+      "to": "n147"
+    },
+    {
+      "from": "n147",
+      "to": "n148"
+    },
+    {
+      "from": "n147",
+      "to": "n149"
+    },
+    {
+      "from": "n147",
+      "to": "n150"
+    },
+    {
+      "from": "n147",
+      "to": "n151"
+    },
+    {
+      "from": "n126",
+      "to": "n152"
+    },
+    {
+      "from": "n152",
+      "to": "n153"
+    },
+    {
+      "from": "n152",
+      "to": "n154"
+    },
+    {
+      "from": "n152",
+      "to": "n155"
+    },
+    {
+      "from": "n152",
+      "to": "n156"
+    },
+    {
+      "from": "n1",
+      "to": "n157"
+    },
+    {
+      "from": "n157",
+      "to": "n158"
+    },
+    {
+      "from": "n157",
+      "to": "n159"
+    },
+    {
+      "from": "n159",
+      "to": "n160"
+    },
+    {
+      "from": "n159",
+      "to": "n161"
+    },
+    {
+      "from": "n159",
+      "to": "n162"
+    },
+    {
+      "from": "n157",
+      "to": "n163"
+    },
+    {
+      "from": "n163",
+      "to": "n164"
+    },
+    {
+      "from": "n163",
+      "to": "n165"
+    },
+    {
+      "from": "n163",
+      "to": "n166"
+    },
+    {
+      "from": "n157",
+      "to": "n167"
+    },
+    {
+      "from": "n167",
+      "to": "n168"
+    },
+    {
+      "from": "n167",
+      "to": "n169"
+    },
+    {
+      "from": "n167",
+      "to": "n170"
+    },
+    {
+      "from": "n167",
+      "to": "n171"
+    },
+    {
+      "from": "n157",
+      "to": "n172"
+    },
+    {
+      "from": "n172",
+      "to": "n173"
+    },
+    {
+      "from": "n172",
+      "to": "n174"
+    },
+    {
+      "from": "n172",
+      "to": "n175"
+    },
+    {
+      "from": "n172",
+      "to": "n176"
+    },
+    {
+      "from": "n157",
+      "to": "n177"
+    },
+    {
+      "from": "n177",
+      "to": "n178"
+    },
+    {
+      "from": "n177",
+      "to": "n179"
+    },
+    {
+      "from": "n177",
+      "to": "n180"
+    },
+    {
+      "from": "n177",
+      "to": "n181"
+    },
+    {
+      "from": "n157",
+      "to": "n182"
+    },
+    {
+      "from": "n182",
+      "to": "n183"
+    },
+    {
+      "from": "n182",
+      "to": "n184"
+    },
+    {
+      "from": "n182",
+      "to": "n185"
+    },
+    {
+      "from": "n182",
+      "to": "n186"
+    },
+    {
+      "from": "n1",
+      "to": "n187"
+    },
+    {
+      "from": "n187",
+      "to": "n188"
+    },
+    {
+      "from": "n187",
+      "to": "n189"
+    },
+    {
+      "from": "n189",
+      "to": "n190"
+    },
+    {
+      "from": "n189",
+      "to": "n191"
+    },
+    {
+      "from": "n189",
+      "to": "n192"
+    },
+    {
+      "from": "n189",
+      "to": "n193"
+    },
+    {
+      "from": "n187",
+      "to": "n194"
+    },
+    {
+      "from": "n194",
+      "to": "n195"
+    },
+    {
+      "from": "n194",
+      "to": "n196"
+    },
+    {
+      "from": "n194",
+      "to": "n197"
+    },
+    {
+      "from": "n194",
+      "to": "n198"
+    },
+    {
+      "from": "n187",
+      "to": "n199"
+    },
+    {
+      "from": "n199",
+      "to": "n200"
+    },
+    {
+      "from": "n199",
+      "to": "n201"
+    },
+    {
+      "from": "n199",
+      "to": "n202"
+    },
+    {
+      "from": "n199",
+      "to": "n203"
+    },
+    {
+      "from": "n187",
+      "to": "n204"
+    },
+    {
+      "from": "n204",
+      "to": "n205"
+    },
+    {
+      "from": "n204",
+      "to": "n206"
+    },
+    {
+      "from": "n204",
+      "to": "n207"
+    },
+    {
+      "from": "n204",
+      "to": "n208"
+    },
+    {
+      "from": "n187",
+      "to": "n209"
+    },
+    {
+      "from": "n209",
+      "to": "n210"
+    },
+    {
+      "from": "n209",
+      "to": "n211"
+    },
+    {
+      "from": "n209",
+      "to": "n212"
+    },
+    {
+      "from": "n209",
+      "to": "n213"
+    },
+    {
+      "from": "n187",
+      "to": "n214"
+    },
+    {
+      "from": "n214",
+      "to": "n215"
+    },
+    {
+      "from": "n214",
+      "to": "n216"
+    },
+    {
+      "from": "n214",
+      "to": "n217"
+    },
+    {
+      "from": "n214",
+      "to": "n218"
+    },
+    {
+      "from": "n1",
+      "to": "n219"
+    },
+    {
+      "from": "n219",
+      "to": "n220"
+    },
+    {
+      "from": "n219",
+      "to": "n221"
+    },
+    {
+      "from": "n219",
+      "to": "n222"
+    },
+    {
+      "from": "n219",
+      "to": "n223"
+    },
+    {
+      "from": "n219",
+      "to": "n224"
+    },
+    {
+      "from": "n219",
+      "to": "n225"
+    },
+    {
+      "from": "n219",
+      "to": "n226"
+    },
+    {
+      "from": "n219",
+      "to": "n227"
+    },
+    {
+      "from": "n219",
+      "to": "n228"
+    },
+    {
+      "from": "n219",
+      "to": "n229"
+    },
+    {
+      "from": "n219",
+      "to": "n230"
+    },
+    {
+      "from": "n219",
+      "to": "n231"
+    },
+    {
+      "from": "n219",
+      "to": "n232"
+    },
+    {
+      "from": "n219",
+      "to": "n233"
+    },
+    {
+      "from": "n219",
+      "to": "n234"
+    },
+    {
+      "from": "n219",
+      "to": "n235"
+    },
+    {
+      "from": "n219",
+      "to": "n236"
+    },
+    {
+      "from": "n219",
+      "to": "n237"
+    },
+    {
+      "from": "n219",
+      "to": "n238"
+    },
+    {
+      "from": "n219",
+      "to": "n239"
+    },
+    {
+      "from": "n219",
+      "to": "n240"
+    },
+    {
+      "from": "n219",
+      "to": "n241"
+    },
+    {
+      "from": "n219",
+      "to": "n242"
+    },
+    {
+      "from": "n219",
+      "to": "n243"
+    }
+  ],
+  "metrics": {
+    "shape": "mindmap",
+    "node_count": 244,
+    "edge_count": 243,
+    "overlap_pairs": 0,
+    "overlap_rate": 0.0,
+    "crossing_edges": 0,
+    "geometric_crossings": 0,
+    "depth_deviation": 0.0,
+    "canvas_utilization": 0.0839,
+    "reference_node_count": 228,
+    "reference_coverage": 0.9344,
+    "knowledge_node_count": 76,
+    "knowledge_coverage": 0.3115
+  }
+}

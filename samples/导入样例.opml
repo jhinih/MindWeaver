@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head><title>软件工程知识大纲</title></head>
+  <body>
+    <outline text="软件工程">
+      <outline text="需求工程" _note="需求获取、建模与规格说明">
+        <outline text="功能需求"/>
+        <outline text="非功能需求"/>
+      </outline>
+      <outline text="软件设计">
+        <outline text="概要设计"/>
+        <outline text="详细设计"/>
+      </outline>
+      <outline text="软件测试">
+        <outline text="单元测试"/>
+        <outline text="集成测试"/>
+      </outline>
+      <outline text="项目管理"/>
+    </outline>
+  </body>
+</opml>
