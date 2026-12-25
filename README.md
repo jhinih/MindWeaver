@@ -7,12 +7,14 @@
 ## 一、快速开始（3 步）
 
 ```bash
-# 1. 安装后端依赖（Python 3.13）
-pip install -r requirements.txt
+# 1. 安装后端依赖（Python 3.10+，实测 3.13 / 3.14 均可）
+python -m pip install -r requirements.txt
+# 用 python -m pip，确保依赖装到下面启动用的同一个解释器
 
 # 2. 启动服务（前端已构建好，无需 npm 即可打开界面）
 python -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
-# Windows 也可直接双击 run.bat
+# Windows 可直接双击 run.bat；Linux/macOS 用 ./run.sh
+# 两个脚本都会先自检依赖，缺了会自动安装 requirements.txt
 
 # 3. 浏览器打开 http://127.0.0.1:8000
 #    启动即自动按默认主题跑一次四段式 AI 生成，网页搜索资料随之出现在「网页搜索」页
@@ -20,6 +22,8 @@ python -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
 ```
 
 **一句话就能出图**（画布上方青色「① AI 生成」条）：写主题/提示词 →「生成导图」，四段式链自动完成骨架、结构、说明与网页搜索参考链接的检索挂接；启动页面时也会自动按默认主题生成一次，所以**不需要先选旧样例资料、也不需要再点一次「实时检索」**。上传/粘贴文档时，已配置模型会自动走 AI 分析链（引文逐字核验）。
+
+**启动提示**：若终端提示 `No module named 'fastapi'`，说明依赖不在当前 `python` 上，执行 `python -m pip install -r requirements.txt` 后重跑第 2 步即可；直接双击 `run.bat` 会自动完成这一步。国内网络可在 pip 命令后加 `-i https://pypi.tuna.tsinghua.edu.cn/simple`。
 
 **本地资料怎么进来**（点「本地资料 / 导入（可选）」展开折叠条，复用 genai-mindmap 的「材料」输入范式 + `app/importing/` 层）：
 1. **路径**：填相对/绝对路径后按 Enter 或点「生成导图」；
