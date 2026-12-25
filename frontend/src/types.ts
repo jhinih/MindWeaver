@@ -59,7 +59,13 @@ export interface Metrics {
 
 export interface KnowledgeHit { node: string; label?: string; knowledge: string; name: string; score: number }
 
-export interface StageEvent { event: string; stage: string; detail: string }
+export interface StageEvent {
+  event: string; stage: string; detail: string; index?: number; elapsed?: number
+}
+export interface GenerateStartEvent {
+  event: string; topic: string; shape: string; deep: boolean; detail: boolean
+  has_material: boolean; stages: string[]
+}
 export interface ConversationTurn {
   role: 'user' | 'assistant'; stage: string; content: string; elapsed: number
 }

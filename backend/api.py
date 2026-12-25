@@ -6,6 +6,7 @@ import os
 import queue
 import re
 import threading
+import time
 import uuid
 from pathlib import Path
 from typing import Any
@@ -569,15 +570,24 @@ def analyze_document(req: AIGenerateRequest) -> dict:
 
 @app.post("/api/generate/stream")
 def generate_stream(req: AIGenerateRequest) -> StreamingResponse:
-    """SSE 版三段式生成：边生成边推阶段进度，最后一帧给完整任务。
+    """SSE 版四段式生成：先推开始事件，再逐阶段推对话节点，最后一帧给完整任务。
 
     对齐 genai-mindmap 的 /api/agent/runs/stream：界面不会转圈到生成结束才出图。
+    每个 stage 带 index/elapsed，前端可直接按顺序渲染成「生成对话」气泡，
+    生成中断时 error 事件带最后阶段名，便于把失败也显示成一条对话节点。
     """
     q: queue.Queue = queue.Queue()
     result: dict = {}
+    started = time.time()
+    counter = [0]
+    last_stage = [""]
+    topic = (req.topic or req.prompt or "").strip()
 
     def on_stage(name: str, text: str) -> None:
-        q.put({"event": "stage", "stage": name, "detail": text})
+        counter[0] += 1
+        last_stage[0] = name
+        q.put({"event": "stage", "stage": name, "detail": text,
+               "index": counter[0], "elapsed": round(time.time() - started, 2)})
 
     def work() -> None:
         try:
@@ -592,14 +602,21 @@ def generate_stream(req: AIGenerateRequest) -> StreamingResponse:
     threading.Thread(target=work, daemon=True).start()
 
     def events():
+        yield ("event: start\ndata: " + json.dumps({
+            "event": "start", "topic": topic, "shape": req.shape,
+            "deep": req.deep, "detail": req.detail,
+            "has_material": bool(req.text.strip() or req.path.strip()),
+            "stages": ["① 骨架", "② 结构", "③ 说明", "④ 参考链接"],
+        }, ensure_ascii=False) + "\n\n")
         while True:
             item = q.get()
             if item is None:
                 break
             yield "event: stage\ndata: " + json.dumps(item, ensure_ascii=False) + "\n\n"
         if result.get("error"):
-            yield ("event: error\ndata: " +
-                   json.dumps({"message": result["error"]}, ensure_ascii=False) + "\n\n")
+            yield ("event: error\ndata: " + json.dumps({
+                "message": result["error"], "stage": last_stage[0],
+                "index": counter[0]}, ensure_ascii=False) + "\n\n")
         else:
             yield ("event: done\ndata: " +
                    json.dumps(result["data"], ensure_ascii=False) + "\n\n")

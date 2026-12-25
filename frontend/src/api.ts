@@ -1,6 +1,6 @@
 import type {
   AIGenerateBody, AnswerData, ChatApplyResult, ChatReply, ChatSession, CheckResult,
-  CollectResult, ConversationResult, Direction, ExternalHit, KnowledgeItem, KnowledgeWrite,
+  CollectResult, ConversationResult, Direction, ExternalHit, GenerateStartEvent, KnowledgeItem, KnowledgeWrite,
   LiveResult, MasteryData, MindNode, MindPatch, ModelStatus, PracticeBank, Project,
   RefWrite, ReferenceItem, RefreshResult, ReportData, StageEvent, TaskData,
 } from './types'
@@ -225,9 +225,10 @@ export function analyzeDocument(body: AIGenerateBody): Promise<TaskData> {
   return post<TaskData>('/api/generate/analyze', body)
 }
 
-/** SSE 版三段式生成：边生成边回调阶段进度，最后一帧返回完整任务。 */
+/** SSE 版四段式生成：开始事件 + 逐阶段回调（对话节点），最后一帧返回完整任务。 */
 export async function generateStream(body: AIGenerateBody,
-                                     onStage: (s: StageEvent) => void): Promise<TaskData> {
+                                     onStage: (s: StageEvent) => void,
+                                     onStart?: (s: GenerateStartEvent) => void): Promise<TaskData> {
   const res = await fetch('/api/generate/stream', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
@@ -251,7 +252,8 @@ export async function generateStream(body: AIGenerateBody,
         .map(l => l.slice(5).trim()).join('\n')
       if (data) {
         const payload = JSON.parse(data)
-        if (event === 'stage') onStage(payload as StageEvent)
+        if (event === 'start') onStart?.(payload as GenerateStartEvent)
+        else if (event === 'stage') onStage(payload as StageEvent)
         else if (event === 'error') throw new Error(payload.message ?? '生成失败')
         else if (event === 'done') result = payload as TaskData
       }

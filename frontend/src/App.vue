@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import MindMapCanvas from './components/MindMapCanvas.vue'
 import {
   allReferences, analyzeDocument, changeShape, chatApply, chatSend, chatSession,
@@ -15,7 +15,7 @@ import {
 import type { FormatsResult } from './api'
 import type {
   AIGenerateBody, AnswerData, ChatContext, ChatMessage, ChatSession, CheckResult,
-  ConversationTurn, Direction, ExternalHit, ExternalInfo, KnowledgeItem, LayoutNode,
+  ConversationTurn, Direction, ExternalHit, ExternalInfo, GenerateStartEvent, KnowledgeItem, LayoutNode,
   MasteryData, MindNode, MindPatch, ModelStatus, PracticeBank, Project, ReferenceItem,
   RefWrite, ReportData, SourceDiagnostic, StageEvent, TaskData,
 } from './types'
@@ -84,6 +84,21 @@ const deep = ref(false)
 const aiStages = ref<StageEvent[]>([])
 const genConversation = ref<ConversationTurn[]>([])
 const showGenChat = ref(true)
+// 生成初始阶段：把四段式各阶段当成对话节点，随 SSE 逐条流式出现
+const genStreaming = ref(false)
+const genStreamError = ref('')
+const genStartInfo = ref<GenerateStartEvent | null>(null)
+const genChatEl = ref<HTMLElement | null>(null)
+const lastGenBody = ref<{ body: AIGenerateBody; focusChat: boolean } | null>(null)
+
+function scrollGenChat() {
+  void nextTick(() => {
+    const el = genChatEl.value
+    if (el) el.scrollTop = el.scrollHeight
+  })
+}
+watch(() => genConversation.value.length, () => scrollGenChat())
+watch(tab, t => { if (t === 'chat') scrollGenChat() })
 const lastStage = computed(() => aiStages.value.length ? aiStages.value[aiStages.value.length - 1] : null)
 const generation = computed(() => task.value?.generation ?? null)
 const liveExternal = computed(() => generation.value?.external ?? null)
@@ -342,16 +357,45 @@ async function clearModel() {
   modelMsg.value = '已清除页面设置，回落到环境变量'
 }
 
-// ---- 三段式 AI 生成（SSE 阶段进度）----
-async function aiGenerate(body: AIGenerateBody, via: 'stream' | 'sync' = 'stream') {
+// ---- 四段式 AI 生成（SSE 阶段进度 → 对话节点流式显示）----
+async function aiGenerate(body: AIGenerateBody, via: 'stream' | 'sync' = 'stream',
+                          focusChat = false) {
   busy.value = true
   aiStages.value = []
-  status.value = 'AI 生成中：① 骨架 → ② 结构 → ③ 说明…'
+  lastGenBody.value = { body, focusChat }
+  genStreaming.value = true
+  genStreamError.value = ''
+  genStartInfo.value = null
+  showGenChat.value = true
+  if (focusChat) tab.value = 'chat'
+  const opening = (body.prompt || body.topic || '本次资料').trim()
+  const shapeName = body.shape === 'fishbone' ? '鱼骨图'
+    : body.shape === 'flowchart' ? '流程图' : '思维导图'
+  // 开场就是对话节点，不等模型返回；之后每个阶段到达再追加一条
+  genConversation.value = [
+    { role: 'user', stage: '用户提示词',
+      content: `请围绕「${opening}」生成一张${shapeName}，并给出可核验的参考资料。`, elapsed: 0 },
+    { role: 'assistant', stage: '开始',
+      content: '正在连接模型服务，准备四段式生成（① 骨架 → ② 结构 → ③ 说明 → ④ 参考链接）…', elapsed: 0 },
+  ]
+  status.value = 'AI 生成中：① 骨架 → ② 结构 → ③ 说明 → ④ 参考链接…'
   try {
     const r = via === 'stream'
       ? await generateStream(body, s => {
           aiStages.value = [...aiStages.value, s]
+          genConversation.value = [...genConversation.value, {
+            role: 'assistant', stage: s.stage, content: s.detail, elapsed: s.elapsed ?? 0,
+          }]
           status.value = `${s.stage}：${s.detail}`
+        }, s => {
+          genStartInfo.value = s
+          genConversation.value = [...genConversation.value, {
+            role: 'assistant', stage: '开始',
+            content: `已接收任务「${s.topic}」：${s.has_material ? '含上传/粘贴材料' : '纯提示词'}，` +
+              `${s.deep ? '深度思考' : '标准模式'}；按 ${s.stages.join(' → ')} 逐阶段推进，` +
+              `每完成一步都会在这里出现一条对话节点。`,
+            elapsed: 0,
+          }]
         })
       : (body.text || body.path ? await analyzeDocument(body) : await generatePrompt(body))
     applyTask(r)
@@ -370,8 +414,20 @@ async function aiGenerate(body: AIGenerateBody, via: 'stream' | 'sync' = 'stream
         `（覆盖 ${ext?.covered_nodes ?? 0}/${ext?.node_count ?? 0} 节点，每节点 ${ext?.refs_per_node ?? 0} 条），` +
         `耗时 ${g.elapsed}s`
       : `已生成：${r.source}`
-  } catch (e) { status.value = 'AI 生成失败：' + msg(e) }
-  finally { busy.value = false }
+  } catch (e) {
+    const m = msg(e)
+    genStreamError.value = m
+    genConversation.value = [...genConversation.value, {
+      role: 'assistant', stage: '生成中断',
+      content: `本轮未完成：${m}。已完成阶段仍保留在上面，可点「重试生成」重新发起。`, elapsed: 0,
+    }]
+    status.value = 'AI 生成失败：' + m
+  } finally { genStreaming.value = false; busy.value = false }
+}
+function retryGenerate() {
+  const last = lastGenBody.value
+  if (!last || busy.value) return
+  void aiGenerate(last.body, 'stream', last.focusChat)
 }
 function aiFromPrompt() {
   const p = aiPrompt.value.trim()
@@ -839,10 +895,10 @@ watch(shape, async (s) => {
 onMounted(async () => {
   await loadKnowledge()
   await selectKnowledge('K12')
-  // 启动即生成：一句主题 → 四段式 AI → 网页搜索资料自动出现并挂到节点
-  aiPrompt.value = DEFAULT_TOPIC
-  await aiGenerate({ prompt: DEFAULT_TOPIC, shape: shape.value, deep: deep.value })
   await loadSessions()
+  // 启动即生成：一句主题 → 四段式 AI，各阶段作为对话节点流式出现
+  aiPrompt.value = DEFAULT_TOPIC
+  await aiGenerate({ prompt: DEFAULT_TOPIC, shape: shape.value, deep: deep.value }, 'stream', true)
 })
 </script>
 
@@ -884,9 +940,10 @@ onMounted(async () => {
           <div><span>引文核验</span><b>{{ generation ? generation.quoted_nodes + ' 处 / ' + generation.quote_coverage : '—' }}</b></div>
           <div><span>耗时</span><b>{{ generation ? generation.elapsed + 's' : '—' }}</b></div>
         </div>
-        <div v-if="generation" class="gen-mini">
+        <div v-if="generation || genStreaming" class="gen-mini">
           <span class="tag live" v-if="liveHits.length">收到 {{ liveHits.length }} 条（国内信源 {{ domesticHitCount }} 条，优先）· 已挂 {{ liveExternal?.attached ?? 0 }} 处 · 覆盖 {{ liveExternal?.covered_nodes ?? 0 }}/{{ liveExternal?.node_count ?? 0 }} 节点</span>
-          <button class="mini" @click="showGenerationChat">查看生成对话（{{ genConversation.length }} 轮）</button>
+          <span class="tag live" v-if="genStreaming">● 四段式生成中，对话页实时显示各阶段（{{ genConversation.length }} 节点）</span>
+          <button class="mini" @click="showGenerationChat">{{ genStreaming ? '查看流式生成对话' : '查看生成对话' }}（{{ genConversation.length }} 节点）</button>
         </div>
         <details v-if="generation" class="stage-details">
           <summary>四段式阶段记录（{{ generation.stages?.length ?? 0 }}）</summary>
@@ -1032,17 +1089,32 @@ onMounted(async () => {
         <!-- AI 多轮对话：带着导图大纲与选中节点资料 -->
         <template v-else-if="tab === 'chat'">
           <h3>AI 多轮对话（带着导图与节点资料）</h3>
-          <div v-if="genConversation.length" class="gen-chat-card">
+          <div class="gen-chat-card" :class="{ streaming: genStreaming }">
             <div class="gen-chat-head">
-              <b>生成导图的对话（{{ genConversation.length }} 轮）</b>
+              <b>生成导图的对话（{{ genConversation.length }} 节点）</b>
+              <span v-if="genStreaming" class="gen-live"><i></i> 正在流式生成</span>
+              <span v-else-if="genStreamError" class="gen-state bad">未完成</span>
+              <span v-else-if="genConversation.length" class="gen-state ok">已完成</span>
               <button class="mini" @click="showGenChat = !showGenChat">{{ showGenChat ? '收起' : '展开' }}</button>
             </div>
-            <div v-if="showGenChat" class="gen-chat">
-              <div v-for="(t, i) in genConversation" :key="i" class="gen-bubble" :class="t.role">
+            <p class="hint" v-if="genStartInfo">
+              主题「{{ genStartInfo.topic }}」· {{ genStartInfo.shape }} ·
+              {{ genStartInfo.deep ? '深度思考' : '标准模式' }} ·
+              {{ genStartInfo.has_material ? '含上传/粘贴材料' : '纯提示词' }} ·
+              {{ genStartInfo.stages.join(' → ') }}
+            </p>
+            <div v-if="showGenChat" class="gen-chat" ref="genChatEl">
+              <div v-for="(t, i) in genConversation" :key="i" class="gen-bubble"
+                   :class="[t.role, { streaming: genStreaming && i === genConversation.length - 1 }]">
                 <span class="stage-chip">{{ t.stage }}</span>
                 <span class="turn-time" v-if="t.elapsed">{{ t.elapsed }}s</span>
                 <div class="bubble-text">{{ t.content }}</div>
               </div>
+              <p v-if="!genConversation.length" class="hint">等待生成开始…</p>
+            </div>
+            <div v-if="genStreamError" class="gen-error">
+              <span>本轮未完成：{{ genStreamError }}</span>
+              <button class="mini" :disabled="busy" @click="retryGenerate">重试生成</button>
             </div>
             <p class="hint">下方会话已自动带上本次生成结果，可直接继续多轮追问。</p>
           </div>
@@ -1678,6 +1750,26 @@ h3:first-child { margin-top: 0; }
   background: #ccfbf1; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
 .turn-time { font-size: 10px; color: #94a3b8; }
 .gen-bubble .bubble-text { margin-top: 5px; }
+/* 生成初始阶段：对话节点随 SSE 逐条流式出现 */
+.gen-chat-card.streaming { border-color: #14b8a6; box-shadow: 0 0 0 2px rgba(20,184,166,.1); }
+.gen-chat-head { gap: 6px; }
+.gen-chat-head b { margin-right: auto; }
+.gen-live { display: inline-flex; align-items: center; gap: 5px; font-size: 10px;
+  color: #0f766e; font-weight: 600; white-space: nowrap; }
+.gen-live i { width: 6px; height: 6px; border-radius: 50%; background: #14b8a6;
+  animation: gen-pulse 1.2s ease-in-out infinite; }
+.gen-state { font-size: 10px; font-weight: 600; white-space: nowrap; }
+.gen-state.ok { color: #0f766e; }
+.gen-state.bad { color: #b91c1c; }
+.gen-bubble { animation: gen-in .28s ease-out; }
+.gen-bubble.streaming::after { content: '▍'; color: #0d9488; margin-left: 3px;
+  animation: gen-blink .9s step-end infinite; }
+.gen-error { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 11px; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca;
+  border-radius: 6px; padding: 6px 8px; margin: 6px 0; }
+@keyframes gen-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes gen-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.7); } }
+@keyframes gen-blink { 50% { opacity: 0; } }
 /* 参考资料：收到的链接可一键收藏成知识库 */
 .collect-hit { border-bottom: 1px dashed #e2e8f0; padding: 7px 9px; }
 .collect-hit .link { display: inline; }
