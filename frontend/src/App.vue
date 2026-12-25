@@ -1592,7 +1592,7 @@ onMounted(async () => {
       </div>
     </div>
 
-    <footer class="status">{{ status }}<span v-if="sourceHint" class="status-src">　·　{{ sourceHint }}</span></footer>
+    <footer class="status" :title="status">{{ status }}<span v-if="sourceHint" class="status-src">　·　{{ sourceHint }}</span></footer>
   </div>
 </template>
 
@@ -1617,8 +1617,10 @@ button:hover:not(:disabled) { border-color: #0d9488; color: #0d9488; }
 button:disabled { opacity: .45; cursor: not-allowed; }
 button.primary { background: #0d9488; color: #fff; border-color: #0d9488; }
 button.primary:hover:not(:disabled) { background: #0f766e; color: #fff; }
-.body { flex: 1; display: grid; grid-template-columns: 220px 1fr 350px; min-height: 0; }
-.panel { background: #fff; padding: 14px; overflow: auto; border-right: 1px solid #e2e8f0; }
+.body { flex: 1; display: grid; grid-template-columns: 220px 1fr 350px;
+  grid-template-rows: minmax(0, 1fr); min-height: 0; }
+/* grid 行高必须锁在容器高度内，否则长内容会把 panel 撑出视口，底部状态栏变成悬浮白条遮挡右栏对话框 */
+.panel { background: #fff; padding: 14px; min-height: 0; overflow: auto; border-right: 1px solid #e2e8f0; }
 .right { border-right: none; border-left: 1px solid #e2e8f0; padding: 0 14px 14px; }
 h3 { font-size: 13px; margin: 14px 0 8px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; }
 h3:first-child { margin-top: 0; }
@@ -1658,7 +1660,7 @@ h3:first-child { margin-top: 0; }
 .rep { width: 100%; border-collapse: collapse; font-size: 11px; }
 .rep th, .rep td { border-bottom: 1px solid #e2e8f0; padding: 6px 4px; text-align: left; vertical-align: top; }
 .rep small { display: block; color: #94a3b8; line-height: 1.5; margin-top: 2px; }
-.center { display: flex; flex-direction: column; min-width: 0; }
+.center { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .source-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 8px 12px;
   background: #f0fdfa; border-bottom: 1px solid #99f6e4; }
 .sb-step { font-size: 12px; font-weight: 700; color: #0f766e; white-space: nowrap; }
@@ -1683,7 +1685,8 @@ h3:first-child { margin-top: 0; }
 .canvas.panning { cursor: grabbing; }
 .node { cursor: grab; }
 .node:active { cursor: grabbing; }
-.status { padding: 7px 16px; font-size: 12px; color: #475569; background: #fff; border-top: 1px solid #e2e8f0; }
+.status { flex: none; padding: 7px 16px; font-size: 12px; color: #475569; background: #fff;
+  border-top: 1px solid #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .model-tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .badge { font-size: 11px; padding: 4px 9px; border-radius: 20px; border: 1px solid #cbd5e1; color: #64748b; }
 .badge.on { background: #f0fdfa; border-color: #5eead4; color: #0f766e; font-weight: 600; }
@@ -1715,6 +1718,9 @@ h3:first-child { margin-top: 0; }
 .bubble.assistant { background: #f1f5f9; align-self: flex-start; max-width: 95%; }
 .bubble b { display: block; font-size: 11px; color: #64748b; margin-bottom: 4px; }
 .bubble-text { white-space: pre-wrap; word-break: break-word; }
+/* 输入区吸附在右栏底部，长对话滚动时也始终可输入；有独立边框与按钮，不会变成空白悬浮条 */
+.chat-input { position: sticky; bottom: 0; z-index: 1; background: #fff;
+  padding: 6px 0 8px; border-top: 1px solid #e2e8f0; }
 .chat-input textarea { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; resize: vertical; font-family: inherit; }
 /* 网页搜索得到的参考链接 */
 .live-bar { display: flex; gap: 6px; align-items: center; margin: 8px 0; }
