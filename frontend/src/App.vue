@@ -23,6 +23,28 @@ import type {
 type Tab = 'node' | 'knowledge' | 'web' | 'refs' | 'practice' | 'report' | 'chat'
 type Fmt = 'svg' | 'markdown' | 'json' | 'references/markdown' | 'report/markdown' | 'radar'
 
+// 导出元信息：文件名后缀、扩展名、MIME 与提示文案
+const EXPORT_META: Record<Fmt, { label: string; suffix: string; ext: string; mime: string }> = {
+  svg: { label: 'SVG 矢量图', suffix: '导图', ext: 'svg', mime: 'image/svg+xml' },
+  markdown: { label: 'Markdown 大纲', suffix: '大纲', ext: 'md', mime: 'text/markdown' },
+  'references/markdown': { label: '参考链接清单', suffix: '参考链接', ext: 'md', mime: 'text/markdown' },
+  'report/markdown': { label: '五维评测报告', suffix: '评测报告', ext: 'md', mime: 'text/markdown' },
+  json: { label: 'JSON 任务数据', suffix: '任务数据', ext: 'json', mime: 'application/json' },
+  radar: { label: '五维雷达图', suffix: '雷达图', ext: 'svg', mime: 'image/svg+xml' },
+}
+
+interface SaveFileHandle {
+  createWritable(): Promise<{ write(data: Blob): Promise<void>; close(): Promise<void> }>
+}
+type PickerWindow = Window & {
+  showSaveFilePicker?: (options: {
+    suggestedName?: string
+    types?: Array<{ description?: string; accept: Record<string, string[]> }>
+  }) => Promise<SaveFileHandle>
+}
+
+const exportBusy = ref(false)
+
 const path = ref('')
 const showLocalSources = ref(false)
 const title = ref('')
@@ -589,9 +611,71 @@ function onMove(p: { id: string; x: number; y: number }) {
   if (n) { n.x = p.x; n.y = p.y }
 }
 function onRefs(id: string) { onSelect(id) }
-function doExport(fmt: Fmt) {
-  if (!task.value) return
-  window.open(exportUrl(task.value.id, fmt), '_blank')
+function exportName(fmt: Fmt): string {
+  const m = EXPORT_META[fmt]
+  const base = (task.value?.source || task.value?.id || '导图')
+    .replace(/[\\/:*?"<>|\r\n\t]+/g, '_').trim().slice(0, 48)
+  return `MindWeaver_${base}_${m.suffix}.${m.ext}`
+}
+
+async function fetchExport(fmt: Fmt): Promise<Blob> {
+  // radar 默认内联给页面 <img> 用，下载时显式带 download=1 取附件响应
+  const url = exportUrl(task.value!.id, fmt) + (fmt === 'radar' ? '?download=1' : '')
+  const r = await fetch(url)
+  if (!r.ok) throw new Error(`服务端返回 HTTP ${r.status}`)
+  return r.blob()
+}
+
+async function fallbackDownload(fmt: Fmt, name: string) {
+  exportBusy.value = true
+  status.value = `正在下载 ${EXPORT_META[fmt].label}…`
+  try {
+    const blob = await fetchExport(fmt)
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = name
+    a.style.display = 'none'
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    window.setTimeout(() => URL.revokeObjectURL(url), 30_000)
+    status.value = `已下载 ${name}（如需每次选择目录，请在浏览器下载设置开启「下载前询问保存位置」）`
+  } catch (e) { status.value = '导出失败：' + msg(e) }
+  finally { exportBusy.value = false }
+}
+
+async function doExport(fmt: Fmt) {
+  if (!task.value || exportBusy.value) return
+  const meta = EXPORT_META[fmt]
+  const name = exportName(fmt)
+  const picker = (window as unknown as PickerWindow).showSaveFilePicker
+  if (picker) {
+    let handle: SaveFileHandle
+    try {
+      // 必须在点击手势内先弹出「选择保存位置」窗口，取到句柄后再拉数据写入
+      handle = await picker.call(window, {
+        suggestedName: name,
+        types: [{ description: meta.label, accept: { [meta.mime]: ['.' + meta.ext] } }],
+      })
+    } catch (e) {
+      if ((e as { name?: string })?.name === 'AbortError') { status.value = '已取消导出'; return }
+      await fallbackDownload(fmt, name) // 被策略禁用时退回普通下载
+      return
+    }
+    exportBusy.value = true
+    status.value = `正在导出 ${meta.label}…`
+    try {
+      const blob = await fetchExport(fmt)
+      const w = await handle.createWritable()
+      await w.write(blob)
+      await w.close()
+      status.value = `已保存 ${name}`
+    } catch (e) { status.value = '导出失败：' + msg(e) }
+    finally { exportBusy.value = false }
+    return
+  }
+  await fallbackDownload(fmt, name)
 }
 
 // ---- 知识点 ----
@@ -1052,11 +1136,12 @@ onMounted(async () => {
           <button :disabled="!task || !future.length" @click="redo">重做</button>
           <button :disabled="!task" @click="relayout">重新布局</button>
           <span class="spacer"></span>
-          <button :disabled="!task" @click="doExport('svg')">SVG</button>
-          <button :disabled="!task" @click="doExport('markdown')">大纲</button>
-          <button :disabled="!task" @click="doExport('references/markdown')">参考链接</button>
-          <button :disabled="!task" @click="doExport('report/markdown')">评测报告</button>
-          <button :disabled="!task" @click="doExport('json')">JSON</button>
+          <button :disabled="!task || exportBusy" title="选择保存位置后下载" @click="doExport('svg')">SVG</button>
+          <button :disabled="!task || exportBusy" title="选择保存位置后下载" @click="doExport('markdown')">大纲</button>
+          <button :disabled="!task || exportBusy" title="选择保存位置后下载" @click="doExport('references/markdown')">参考链接</button>
+          <button :disabled="!task || exportBusy" title="选择保存位置后下载" @click="doExport('report/markdown')">评测报告</button>
+          <button :disabled="!task || exportBusy" title="选择保存位置后下载" @click="doExport('radar')">雷达图</button>
+          <button :disabled="!task || exportBusy" title="选择保存位置后下载" @click="doExport('json')">JSON</button>
         </div>
         <div v-if="!task" class="empty-canvas">
           <b>还没有导图</b>
@@ -1502,7 +1587,7 @@ onMounted(async () => {
             </table>
             <h3>能力覆盖</h3>
             <p class="hint">{{ report.capabilities.join(' · ') }}</p>
-            <div class="btns"><button @click="doExport('report/markdown')">导出评测报告</button></div>
+            <div class="btns"><button :disabled="exportBusy" title="选择保存位置后下载" @click="doExport('report/markdown')">导出评测报告</button></div>
           </template>
           <p v-else class="hint">生成导图后显示五维评测与雷达图。</p>
         </template>

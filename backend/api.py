@@ -10,9 +10,10 @@ import time
 import uuid
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
-from fastapi.responses import HTMLResponse, PlainTextResponse, Response, StreamingResponse
+from fastapi.responses import HTMLResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -164,6 +165,37 @@ def _task_view(t: dict) -> dict:
     return {k: t[k] for k in t if k != "created_at" and k != "log"}
 
 
+# 导出统一为附件下载：kind -> (文件名后缀, 扩展名, MIME)
+EXPORT_NAMES = {
+    "svg": ("导图", "svg", "image/svg+xml"),
+    "markdown": ("大纲", "md", "text/markdown"),
+    "references/markdown": ("参考链接", "md", "text/markdown"),
+    "report/markdown": ("评测报告", "md", "text/markdown"),
+    "json": ("任务数据", "json", "application/json"),
+    "radar": ("雷达图", "svg", "image/svg+xml"),
+}
+
+
+def _export_filename(t: dict, kind: str) -> str:
+    """用任务主题生成可读文件名，并去掉 Windows/浏览器不允许的字符。"""
+    label, ext, _ = EXPORT_NAMES[kind]
+    base = re.sub(r'[\\/:*?"<>|\r\n\t]+', "_",
+                  str(t.get("source") or t.get("id") or "导图")).strip(" .")
+    return f"MindWeaver_{base[:48]}_{label}.{ext}"
+
+
+def _attachment(content: str | bytes, filename: str, media_type: str) -> Response:
+    """带 Content-Disposition 的下载响应：直接访问接口 URL 也不会显示成网页。
+
+    filename 给 ASCII 兜底（老客户端），filename* 按 RFC 5987 给中文原名。
+    """
+    ascii_name = re.sub(r'[^\x20-\x7e]|[\\"]', "_", filename)
+    return Response(content, media_type=media_type, headers={
+        "Content-Disposition":
+            f"attachment; filename=\"{ascii_name}\"; filename*=UTF-8''{quote(filename, safe='')}",
+    })
+
+
 @app.get("/api/health")
 def health() -> dict:
     return {"status": "ok", "service": "MindWeaver", "version": "2.0",
@@ -200,9 +232,10 @@ def all_references() -> dict:
 
 
 @app.get("/api/references/markdown")
-def references_markdown() -> PlainTextResponse:
+def references_markdown() -> Response:
     r = KB.references()
-    return PlainTextResponse(to_references_markdown(r["links"], r["projects"]))
+    return _attachment(to_references_markdown(r["links"], r["projects"]),
+                       "MindWeaver_全库参考链接.md", "text/markdown")
 
 
 @app.get("/api/references/live")
@@ -336,9 +369,10 @@ def practice_check(req: CheckRequest) -> dict:
 
 
 @app.get("/api/practice/{kid}/markdown")
-def practice_markdown(kid: str) -> PlainTextResponse:
+def practice_markdown(kid: str) -> Response:
     try:
-        return PlainTextResponse(to_practice_markdown(practice.generate(kid)))
+        return _attachment(to_practice_markdown(practice.generate(kid)),
+                           f"MindWeaver_巩固练习_{kid}.md", "text/markdown")
     except KeyError as exc:
         raise HTTPException(404, str(exc)) from exc
 
@@ -780,19 +814,23 @@ def task_report(tid: str) -> dict:
 
 
 @app.get("/api/tasks/{tid}/radar")
-def task_radar(tid: str) -> Response:
+def task_radar(tid: str, download: int = 0) -> Response:
     t = store.get(tid)
     if not t:
         raise HTTPException(404, f"任务不存在：{tid}")
-    return Response(radar_svg(evaluate(t)), media_type="image/svg+xml")
+    svg = radar_svg(evaluate(t))
+    if download:
+        return _attachment(svg, _export_filename(t, "radar"), "image/svg+xml")
+    return Response(svg, media_type="image/svg+xml")  # 页面内 <img> 仍内联展示
 
 
 @app.get("/api/tasks/{tid}/report/markdown")
-def task_report_markdown(tid: str) -> PlainTextResponse:
+def task_report_markdown(tid: str) -> Response:
     t = store.get(tid)
     if not t:
         raise HTTPException(404, f"任务不存在：{tid}")
-    return PlainTextResponse(to_report_markdown(evaluate(t)))
+    return _attachment(to_report_markdown(evaluate(t)),
+                       _export_filename(t, "report/markdown"), "text/markdown")
 
 
 @app.get("/api/tasks/{tid}/references")
@@ -838,12 +876,13 @@ def refresh_task_references(tid: str, req: RefreshReferencesRequest) -> dict:
 
 
 @app.get("/api/tasks/{tid}/references/markdown")
-def task_references_markdown(tid: str) -> PlainTextResponse:
+def task_references_markdown(tid: str) -> Response:
     t = store.get(tid)
     if not t:
         raise HTTPException(404, f"任务不存在：{tid}")
     refs = collect_references(Node.from_dict(t["structure"]))
-    return PlainTextResponse(to_references_markdown(refs, KB.projects))
+    return _attachment(to_references_markdown(refs, KB.projects),
+                       _export_filename(t, "references/markdown"), "text/markdown")
 
 
 @app.get("/api/tasks/{tid}/svg")
@@ -851,19 +890,20 @@ def export_svg(tid: str) -> Response:
     t = store.get(tid)
     if not t:
         raise HTTPException(404, f"任务不存在：{tid}")
-    return Response(to_svg(_layout_from_dict(t["layout"]), t["source"]),
-                    media_type="image/svg+xml")
+    return _attachment(to_svg(_layout_from_dict(t["layout"]), t["source"]),
+                       _export_filename(t, "svg"), "image/svg+xml")
 
 
 @app.get("/api/tasks/{tid}/markdown")
-def export_markdown(tid: str) -> PlainTextResponse:
+def export_markdown(tid: str) -> Response:
     t = store.get(tid)
     if not t:
         raise HTTPException(404, f"任务不存在：{tid}")
-    return PlainTextResponse(to_markdown_outline(
+    return _attachment(to_markdown_outline(
         Node.from_dict(t["structure"]), t["source"],
         references=collect_references(Node.from_dict(t["structure"])),
-        knowledge_hits=t.get("knowledge_hits", [])))
+        knowledge_hits=t.get("knowledge_hits", [])),
+        _export_filename(t, "markdown"), "text/markdown")
 
 
 @app.get("/api/tasks/{tid}/json")
@@ -871,8 +911,8 @@ def export_json(tid: str) -> Response:
     t = store.get(tid)
     if not t:
         raise HTTPException(404, f"任务不存在：{tid}")
-    return Response(json.dumps(t, ensure_ascii=False, indent=2),
-                    media_type="application/json")
+    return _attachment(json.dumps(t, ensure_ascii=False, indent=2),
+                       _export_filename(t, "json"), "application/json")
 
 
 if STATIC.exists() and any(STATIC.iterdir()):
