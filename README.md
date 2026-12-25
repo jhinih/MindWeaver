@@ -213,7 +213,9 @@ python -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
 
 **跨任务追问改绑实测**（2026-12-24，真实 DeepSeek）：会话原绑定 96 节点任务，当前画布为 84 节点鱼骨图任务；把选中节点 `chat_a0b1e3cb`（Prompts 提示模板原语，对话补丁新增节点）带入发言后，`context` 返回 `rebound=true`、`task_id` 切到当前任务、`node_label=Prompts 提示模板原语`、`outline_nodes=84`，模型正确引用该节点并给出资料出处；第二轮不再传 `task_id` 时 `rebound=false`、上下文仍为当前任务，并能识别兄弟节点 `chat_8c7f9f7c`（生命周期收尾与关闭）。
 
-**前端构建**：Vite 6.4.6，16 个模块，产物 `index.html` 0.43 kB、CSS 12.87 kB、JS 157.06 kB，输出到 `backend/static/`。
+**V9 三栏布局与对话输入区 CDP 实测**（2026-12-25，Chrome Headless 1869×724）：`.body` 网格行高锁定为 `minmax(0, 1fr)` 后三栏高度均为 639px、与容器一致，右栏 `scrollHeight 1020 / clientHeight 639` 自行滚动，底部状态栏回到视口最下沿（y=693）而不再压住对话页；对话输入区吸附右栏底部，滚动到任意位置 `elementFromPoint` 都命中输入框本身，输入框与状态栏无重叠，状态栏长文本单行省略并可用 `title` 查看完整内容。
+
+**前端构建**：Vite 6.4.6，16 个模块，产物 `index.html` 0.43 kB、CSS 13.11 kB、JS 157.09 kB，输出到 `backend/static/`。
 
 **画布交互实测**（Chrome Headless + CDP 触发真实事件）：初始 100%（viewBox 852×613）→ 滚轮放大 118%（722×519）→ 拖拽平移视口偏移 → 适应全图 2%（34961×25154）→ 点击小地图自动恢复 100% 并定位到目标分支，标签清晰可读；＋/1:1 按钮复位正常。**拖拽禁选专项实测**：从画布空白按下拖到左栏文字区域，拖拽中 `body.mw-no-select` 全程保持、选中文本长度 0、viewBox 平移生效，松手后 class 清空；节点拖动与小地图拖动同样为 0 选中；拖拽期侧栏 `user-select:none`、松手后 `auto`，画布常态 `none`，`selectstart` 被拦截。
 
