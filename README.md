@@ -50,6 +50,8 @@ python -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
 
 界面右侧七个页签：**节点**（溯源/参考链接/关联知识点）、**对话**（生成对话回放 + 多轮追问）、**知识点**（方向筛选、检索问答、参考链接、按方向生成导图、收藏标记）、**网页搜索**（国内信源优先：360 搜索 / 必应中国 / DeepSeek 网页搜索 / Bing 国际版，三档检索范围、🇨🇳 国内信源标签、搜到的资料、选择性转化为知识库、逐源诊断、挂到当前导图）、**参考链接**（资料覆盖卡与相关性护栏诊断、国内资料/挂接占比、相关度/匹配依据、当前导图引用、知识库全库折叠区）、**练习**（3 道同类题与掌握度）、**评测**（五维雷达与可解释报告）。顶部可切换**思维导图 / 流程图 / 鱼骨图**三种图型。
 
+**导出交互**（工具条 SVG / 大纲 / 参考链接 / 评测报告 / 雷达图 / JSON）：点击先弹出「选择保存位置」窗口再写入文件，不再新开标签页显示文本；不支持保存选择器的浏览器自动回退为普通下载。文件名自动带任务主题与格式后缀，导出期间按钮禁用并在状态栏提示进度与结果。
+
 **画布视口操作**（`MindMapCanvas.vue`，SVG viewBox 视口变换）：默认 100% 可读比例并聚焦根节点；**滚轮**以指针为锚点缩放（1.5%–600%），**拖拽空白处平移**，拖拽节点改位置；拖拽期间全局禁用文本选择（按下时抑制 mousedown 兼容事件、挂 `mw-no-select`、清除已有选区，指针捕获 + window 松手兜底），鼠标途经侧栏文字不会被刷成蓝色高亮，松手即恢复可正常复制；工具条提供 − / ＋ / **1:1** / **适应全图** 与实时缩放百分比，右下角**全图导航小地图**显示 244 个节点分布与当前视口，点击任意位置即跳转并自动恢复到可读比例；放大后节点标签按缩放级别显示更完整文字，鼠标悬停可看全称。因演示导图内容为超宽树（约 34600 × 600，宽高比 57:1），全局适应后必然压成细线，故采用「局部可读 + 小地图定位」而非默认全局缩放。
 
 其他常用命令：
@@ -95,7 +97,7 @@ python -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
 | `backend/static/` | Vite 构建产物（已生成，开箱即用） |
 | `frontend/src/App.vue` | 工作台主界面、模型服务面板、① AI 生成条（仅手动触发）、刷新恢复最近一次导图与空画布引导、本地资料折叠区、七个功能页签（含网页搜索、生成对话回放/知识库转化收藏）、编辑与撤销重做、指标面板 |
 | `frontend/src/components/MindMapCanvas.vue` | SVG 画布、**viewBox 视口变换（滚轮缩放/拖拽平移/适应全图）**、全图导航小地图、拖拽折叠、**引用/知识点角标** |
-| `tests/` | 176 项单元测试，覆盖解析/抽取/去重/布局/流水线/知识点/练习/评测/模型适配/四段式生成/实时检索与全量挂接/生成对话回放/检索资料收藏/知识库 CRUD/多轮对话/图型切换/**分支定向检索、分批挂接与节点覆盖率兜底**（`test_reference_coverage.py`）/**相关性护栏、静态链接过滤、节点定向补检索与说明阶段检索词串联**（`test_relevance_guard.py`）/**网页搜索源解析、知识库与导图参考链接分离**（`test_web_search_separation.py`）/**国内信源排序加成、定向检索式、国内配额与三档 scope**（`test_domestic_priority.py`）/**生成初始阶段的 SSE 开始帧、阶段对话节点与中断帧**（`test_stream_chat.py`）/**修改节点挂到指定节点、答复实时网页资料护栏、补丁后全节点网络资料覆盖与知识库占比**（`test_chat_web_patch.py`）/**HTML 实体解码、网页命中标题/摘要/链接清洗、知识库载入写出与练习题目无乱码**（`test_entities.py`） |
+| `tests/` | 182 项单元测试，覆盖解析/抽取/去重/布局/流水线/知识点/练习/评测/模型适配/四段式生成/实时检索与全量挂接/生成对话回放/检索资料收藏/知识库 CRUD/多轮对话/图型切换/**分支定向检索、分批挂接与节点覆盖率兜底**（`test_reference_coverage.py`）/**相关性护栏、静态链接过滤、节点定向补检索与说明阶段检索词串联**（`test_relevance_guard.py`）/**网页搜索源解析、知识库与导图参考链接分离**（`test_web_search_separation.py`）/**国内信源排序加成、定向检索式、国内配额与三档 scope**（`test_domestic_priority.py`）/**生成初始阶段的 SSE 开始帧、阶段对话节点与中断帧**（`test_stream_chat.py`）/**修改节点挂到指定节点、答复实时网页资料护栏、补丁后全节点网络资料覆盖与知识库占比**（`test_chat_web_patch.py`）/**HTML 实体解码、网页命中标题/摘要/链接清洗、知识库载入写出与练习题目无乱码**（`test_entities.py`）/**导出附件响应头、中文文件名与雷达图内联/下载双模式**（`test_export_download.py`） |
 | `eval/` | 人工标注小样本评测集与综合评测脚本 |
 | `samples/` | 演示资料（`软件工程导论.md`、`AI知识点导览.md`）与流水线输出 |
 | `deploy/` | Dockerfile、Compose 与一键部署脚本 |
@@ -161,7 +163,7 @@ python -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
 
 以下数字均由本项目在本机实际执行采集，与 `samples/output/metrics.json`、`eval/result.json` 一致。
 
-**单元测试**：`python -m unittest discover -s tests -v` → **176 项全部通过**（含 `test_llm.py` 配置回落/密钥打码、`test_generator.py` 四段式调用链/引文逐字核验、`test_external_links.py` 相关性门/编号护栏/挂接元数据/降级路径，`test_live_collection.py` 自动挂接/root 可挂/生成对话回放/收藏与恢复，`test_reference_coverage.py` 分支定向检索/分批挂接护栏/节点覆盖/同资料复用上限/骨架检索词与刷新方向复用，`test_relevance_guard.py` 跨分支跨节点护栏/跨语言术语/无证据剔除/知识库与导图链接分离/节点定向补检索/说明阶段检索词串联、`test_web_search_separation.py` 网页搜索源解析/范围默认值/收藏转化/知识库不注入导图、`test_domestic_priority.py` 国内源表顺序/中文核心词前置检索式/加成封顶与相关度挂钩/国内配额与三档 scope/国内统计透传、`test_chat.py::TestTaskRebind` 切换画布任务后以当前树为准并自动改绑会话/补丁节点 id 可被大纲解析、`test_stream_chat.py` SSE 开始帧/阶段节点 index 与 elapsed/材料与深度模式标记/中断帧带最后阶段、`test_chat_web_patch.py` 补丁 parent 规范化（root/无效/其它分支一律改挂选中节点）/实时网页资料过滤与国内优先/补丁后定向补检索与多轮短词兜底/全节点网络资料覆盖与知识库占比，`test_entities.py` 命名/数字/二次编码实体解码、Bing 页解析与命中清洗、知识库载入写出与收藏、练习题目与判定结果无乱码，以及知识库 CRUD、多轮对话、图型切换与习题解析）。
+**单元测试**：`python -m unittest discover -s tests -v` → **182 项全部通过**（含 `test_llm.py` 配置回落/密钥打码、`test_generator.py` 四段式调用链/引文逐字核验、`test_external_links.py` 相关性门/编号护栏/挂接元数据/降级路径，`test_live_collection.py` 自动挂接/root 可挂/生成对话回放/收藏与恢复，`test_reference_coverage.py` 分支定向检索/分批挂接护栏/节点覆盖/同资料复用上限/骨架检索词与刷新方向复用，`test_relevance_guard.py` 跨分支跨节点护栏/跨语言术语/无证据剔除/知识库与导图链接分离/节点定向补检索/说明阶段检索词串联、`test_web_search_separation.py` 网页搜索源解析/范围默认值/收藏转化/知识库不注入导图、`test_domestic_priority.py` 国内源表顺序/中文核心词前置检索式/加成封顶与相关度挂钩/国内配额与三档 scope/国内统计透传、`test_chat.py::TestTaskRebind` 切换画布任务后以当前树为准并自动改绑会话/补丁节点 id 可被大纲解析、`test_stream_chat.py` SSE 开始帧/阶段节点 index 与 elapsed/材料与深度模式标记/中断帧带最后阶段、`test_chat_web_patch.py` 补丁 parent 规范化（root/无效/其它分支一律改挂选中节点）/实时网页资料过滤与国内优先/补丁后定向补检索与多轮短词兜底/全节点网络资料覆盖与知识库占比，`test_entities.py` 命名/数字/二次编码实体解码、Bing 页解析与命中清洗、知识库载入写出与收藏、练习题目与判定结果无乱码，`test_export_download.py` 附件响应头/RFC 5987 中文文件名/五种导出与雷达图内联-下载双模式，以及知识库 CRUD、多轮对话、图型切换与习题解析）。
 
 **命令行流水线**（`samples/AI知识点导览.md`，320 个中间块）：
 
@@ -220,11 +222,13 @@ python -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
 
 **V11 修改节点与网页补料 API 实测**（2026-12-25，真实 DeepSeek + 真实网页搜索）：选中节点 `n_ai_1 交易基本信息` 发言，`context` 返回 `live_hits=4 / live_domestic=4 / web_primary=true`，答复带 4 条国内最新网页资料 URL；把 `parent=root` 的补丁应用并传 `node_id=n_ai_1`，服务端返回 1 条位置校正说明并把新节点挂到 `n_ai_1.children`，新节点即时获得网页搜索资料（如「Query Order_API Dictionary|WeChat Pay Open Platform」），`web_search` 统计 `coverage=1.0 / covered_nodes=35 / node_count=35 / web_refs=79 / kb_refs=0 / web_ratio=1.0 / kb_ratio=0.0`；验证会话与新增节点已清理，任务列表回到 20 条基线、该任务恢复 31 节点。
 
-**前端构建**：Vite 6.4.6，16 个模块，产物 `index.html` 0.49 kB、CSS 13.57 kB、JS 159.74 kB，输出到 `backend/static/`。
+**前端构建**：Vite 6.4.6，16 个模块，产物 `index.html` 0.49 kB、CSS 13.57 kB、JS 162.15 kB，输出到 `backend/static/`。
 
 **V12 乱码修复与官方名称统一**（2026-12-25）：网页搜索源的标题/摘要常带 `&#183;`（·）、`&#0183;`、`&ensp;`、`&nbsp;`、`&amp;`，经「网页搜索 → 知识库收藏 → 巩固练习」一路泄漏到界面，形成截图里的乱码。现在 `textutil.decode_entities` 在 `external._clean`/`_hit` 取数入口解码（最多 3 轮，兼容 `&amp;#183;` 二次编码），`KnowledgeBase` 载入、写入、收藏与 `PracticeEngine` 出口再各兜一层；历史 `ai_knowledge.json`、`chat.db`、`tasks.db` 已一次性迁移清洗（49 行 / 111 个字段、14 条会话消息），并把 K43 名称补全为完整标题。真实接口复测：`/api/knowledge/K43`、`/api/practice/generate`、`/api/practice/check`、`/api/references/live?scope=cn` 全部无实体残留。
 
 **官方项目名称统一**：前端品牌副标题、页面 `<title>`（`frontend/index.html` 与 `backend/static/index.html`）、README 标题与三份 docx 表格统一为 **「MindWeaver 基于大模型的多源资料结构化导图生成与可视化编辑系统」**，旧的产品副标题与简写页面标题不再出现。
+
+**V13 导出改为「选择目录下载」**（2026-12-25）：原先 `window.open(..., '_blank')` 会把 SVG / Markdown / JSON 当成网页显示在新标签页。现在后端所有导出接口统一返回 `Content-Disposition: attachment`（ASCII `filename` 兜底 + RFC 5987 `filename*=UTF-8''` 中文原名，文件名含任务主题与格式，如 `MindWeaver_XX主题_导图.svg`），直接访问接口 URL 也是下载；`/api/tasks/{id}/radar` 默认仍内联供页面 `<img>` 展示，加 `?download=1` 才作为附件。前端 `doExport` 优先用 `showSaveFilePicker` 在点击手势内弹出「选择保存位置」窗口，选完目录再 `fetch → createWritable → write` 写入；用户取消走 `AbortError` 不报错、不支持或被调用策略禁用时回退 `a[download]` 普通下载并在状态栏提示开启浏览器「下载前询问保存位置」。导出按钮新增「雷达图」，全部按钮在导出中禁用并给出状态提示。**CDP 实测**：点击「SVG」触发 `Browser.downloadWillBegin`，落盘 `MindWeaver_AI 主题生成：原神大纲_导图.svg`（42 896 字节），无新标签页、无 `window.open` 事件，状态栏显示「已下载…」；`showSaveFilePicker` 三种 MIME/扩展名参数在用户手势下均合法（无 TypeError）。
 
 **画布交互实测**（Chrome Headless + CDP 触发真实事件）：初始 100%（viewBox 852×613）→ 滚轮放大 118%（722×519）→ 拖拽平移视口偏移 → 适应全图 2%（34961×25154）→ 点击小地图自动恢复 100% 并定位到目标分支，标签清晰可读；＋/1:1 按钮复位正常。**拖拽禁选专项实测**：从画布空白按下拖到左栏文字区域，拖拽中 `body.mw-no-select` 全程保持、选中文本长度 0、viewBox 平移生效，松手后 class 清空；节点拖动与小地图拖动同样为 0 选中；拖拽期侧栏 `user-select:none`、松手后 `auto`，画布常态 `none`，`selectstart` 被拦截。
 
@@ -244,13 +248,13 @@ python -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
 | 知识点 | GET | `/api/knowledge/{id}/related` | 前置与关联知识点 |
 | 知识点 | POST | `/api/knowledge/answer` | 离线检索式问答（含证据与参考链接） |
 | 参考链接 | GET | `/api/references` | 全库 58 条链接 + 5 个课程参考项目 |
-| 参考链接 | GET | `/api/references/markdown` | 参考链接总表 Markdown |
+| 参考链接 | GET | `/api/references/markdown` | 参考链接总表 Markdown（附件下载） |
 | 参考链接 | GET | `/api/projects` | 课程参考项目清单 |
 | 网页搜索 | GET | `/api/references/live?query=&limit=&scope=` | **国内信源优先的网页搜索**（`scope=cn` 只走 360 搜索 / 必应中国 / DeepSeek 三个国内源；默认 `scope=web` 加 Bing 国际版补充且国内站点排序优先；`scope=all` 才加学术源），返回 `domestic_count`/`domestic_ratio`/`domestic_sources` 与逐源诊断、不需模型（`limit` 默认 40、上限 40） |
 | 练习 | POST | `/api/practice/generate` | 由知识点生成 3 道同类题 |
 | 练习 | POST | `/api/practice/check` | 作答判定并更新掌握度 |
 | 练习 | GET | `/api/practice/mastery` | 掌握度明细与统计 |
-| 练习 | GET | `/api/practice/{id}/markdown` | 练习题 Markdown |
+| 练习 | GET | `/api/practice/{id}/markdown` | 练习题 Markdown（附件下载） |
 | 模型服务 | GET | `/api/model/status` | 配置状态（密钥只回打码值）、模式与环境变量名 |
 | 模型服务 | POST | `/api/model/settings` | 页面内保存 Base URL / Key / 模型名，逐字段回落环境变量、立即生效 |
 | 模型服务 | POST | `/api/model/settings/clear` | 清除页面设置，回落到环境变量 |
@@ -265,12 +269,12 @@ python -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
 | 导图 | PATCH | `/api/tasks/{id}/nodes` | 提交编辑后的节点树，重排并持久化 |
 | 导图 | POST | `/api/tasks/{id}/link` | 只把知识点与说明关联到指定节点（不注入知识库静态链接） |
 | 评测 | GET | `/api/tasks/{id}/report` | 五维可解释评测 JSON |
-| 评测 | GET | `/api/tasks/{id}/radar` | 五维能力雷达 SVG |
-| 评测 | GET | `/api/tasks/{id}/report/markdown` | 评测报告 Markdown |
+| 评测 | GET | `/api/tasks/{id}/radar` | 五维能力雷达 SVG（默认内联展示，`?download=1` 为附件下载） |
+| 评测 | GET | `/api/tasks/{id}/report/markdown` | 评测报告 Markdown（附件下载） |
 | 导出 | GET | `/api/tasks/{id}/references` | 当前导图参考链接与课程项目 |
-| 导出 | GET | `/api/tasks/{id}/references/markdown` | 当前导图参考链接清单（含实时来源标注） |
+| 导出 | GET | `/api/tasks/{id}/references/markdown` | 当前导图参考链接清单（含实时来源标注，附件下载） |
 | 参考链接 | POST | `/api/tasks/{id}/references/refresh` | **重新实时检索 + 分分支模型挂接 + 相关性护栏 + 节点定向补检索**，复用上次检索方向与节点检索词，原地更新节点链接与角标（`limit` 默认 40） |
-| 导出 | GET | `/api/tasks/{id}/svg` / `/markdown` / `/json` | SVG 导图 / 大纲 / 任务 JSON |
+| 导出 | GET | `/api/tasks/{id}/svg` / `/markdown` / `/json` | SVG 导图 / 大纲 / 任务 JSON，均为附件下载（含中文文件名） |
 | 知识库管理 | POST | `/api/knowledge` | 新增知识点（原地写回 JSON 并重建索引） |
 | 知识库管理 | PATCH | `/api/knowledge/{kid}` | 编辑知识点（名称/摘要/方向/难度/关键技术/前置/关联/项目） |
 | 知识库管理 | DELETE | `/api/knowledge/{kid}` | 删除知识点并清理其他条目的关联引用 |
