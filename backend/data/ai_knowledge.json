@@ -1455,6 +1455,33 @@
         "DebateForge",
         "Lyceum"
       ]
+    },
+    {
+      "id": "K43",
+      "name": "WeChat - 连接10亿人的生活方式 | 聊天&#183;通话&#183;生",
+      "summary": "2026年5月20日&ensp;&#0183;&ensp;WeChat是一款服务超过10亿用户的社交通讯应用，支持免费聊天、高清音视频通话、朋友圈分享和移动支付，让沟 …",
+      "direction": "agent",
+      "difficulty": 2,
+      "key_tech": [],
+      "prerequisites": [],
+      "related": [],
+      "references": [
+        {
+          "title": "WeChat - 连接10亿人的生活方式 | 聊天&#183;通话&#183;生活服务",
+          "url": "https://www.wechat.com/zh-cn",
+          "type": "web",
+          "origin": "collected",
+          "source": "cn_bing",
+          "source_label": "必应中国",
+          "collected_at": "2026-12-25T11:15:01",
+          "reason": "收藏自 必应中国 实时检索",
+          "score": 1,
+          "snippet": "2026年5月20日&ensp;&#0183;&ensp;WeChat是一款服务超过10亿用户的社交通讯应用，支持免费聊天、高清音视频通话、朋友圈分享和移动支付，让沟 …"
+        }
+      ],
+      "projects": [],
+      "origin": "collected",
+      "collected_at": "2026-12-25T11:15:01"
     }
   ]
 }
