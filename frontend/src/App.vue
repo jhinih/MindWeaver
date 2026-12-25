@@ -940,7 +940,7 @@ onMounted(async () => {
 <template>
   <div class="app">
     <header class="top">
-      <div class="brand">MindWeaver <span>AI 知识点驱动的导图与溯源工作台</span></div>
+      <div class="brand">MindWeaver <span>基于大模型的多源资料结构化导图生成与可视化编辑系统</span></div>
       <div class="tools">
         <label>图型
           <select v-model="shape" class="sel">
