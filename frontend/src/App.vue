@@ -5,9 +5,9 @@ import {
   allReferences, analyzeDocument, changeShape, chatApply, chatSend, chatSession,
   chatSessionCreate, chatSessionDelete, chatSessions, clearModelSettings, collectHit,
   createTask, directionAdd, directionDelete, exportUrl, generateKnowledgeTask,
-  generatePrompt, generateStream, importDiagram, knowledgeAdd, knowledgeAnswer,
+  generatePrompt, generateStream, getTask, importDiagram, knowledgeAdd, knowledgeAnswer,
   knowledgeDelete, knowledgeDirections, knowledgeGet, knowledgeList, knowledgeStats,
-  knowledgeUpdate, linkKnowledge, liveReferences, masteryData, modelStatus,
+  knowledgeUpdate, linkKnowledge, listTasks, liveReferences, masteryData, modelStatus,
   practiceCheck, practiceGenerate, referenceAdd, referenceDelete, referenceUpdate,
   refreshReferences, saveModelSettings, submitText, supportedFormats, taskConversation,
   taskReport, testModel, updateNodes, uploadDocument,
@@ -23,7 +23,6 @@ import type {
 type Tab = 'node' | 'knowledge' | 'web' | 'refs' | 'practice' | 'report' | 'chat'
 type Fmt = 'svg' | 'markdown' | 'json' | 'references/markdown' | 'report/markdown' | 'radar'
 
-const DEFAULT_TOPIC = 'AI Agent 框架与 MCP 协议'
 const path = ref('')
 const showLocalSources = ref(false)
 const title = ref('')
@@ -892,13 +891,40 @@ watch(shape, async (s) => {
   } catch (e) { status.value = '图型切换失败：' + msg(e) }
   finally { busy.value = false }
 })
+// ---- 刷新恢复：只加载最近一次已保存的导图，绝不自动触发生成 ----
+async function restoreLatestTask() {
+  try {
+    const list = await listTasks()
+    if (!list.length) {
+      status.value = '欢迎使用：在上方写一句主题后点「生成导图」即可开始（刷新不会自动生成）'
+      return
+    }
+    const r = await getTask(list[0].id)
+    applyTask(r)
+    // 一并回放这次生成的对话与可继续追问的会话
+    try {
+      const conv = await taskConversation(r.id)
+      if (!genConversation.value.length && conv.conversation?.length)
+        genConversation.value = conv.conversation
+      if (conv.chat_session_id) {
+        activeSid.value = conv.chat_session_id
+        const s = await chatSession(conv.chat_session_id)
+        chatMessages.value = s.messages ?? []
+      }
+    } catch { /* 早期任务没有会话记录，导图本身已恢复 */ }
+    status.value = `已恢复上次导图「${r.source}」（${r.metrics.node_count} 个节点、` +
+      `${r.references?.length ?? 0} 条参考链接）；新导图请在上方写主题后点「生成导图」`
+  } catch (e) {
+    status.value = '未找到可恢复的导图，请在上方写主题后点「生成导图」：' + msg(e)
+  }
+}
+
 onMounted(async () => {
   await loadKnowledge()
   await selectKnowledge('K12')
   await loadSessions()
-  // 启动即生成：一句主题 → 四段式 AI，各阶段作为对话节点流式出现
-  aiPrompt.value = DEFAULT_TOPIC
-  await aiGenerate({ prompt: DEFAULT_TOPIC, shape: shape.value, deep: deep.value }, 'stream', true)
+  // 刷新只恢复上次导图；四段式生成一律由用户点「生成导图」/回车手动触发
+  await restoreLatestTask()
 })
 </script>
 
@@ -1023,7 +1049,12 @@ onMounted(async () => {
           <button :disabled="!task" @click="doExport('report/markdown')">评测报告</button>
           <button :disabled="!task" @click="doExport('json')">JSON</button>
         </div>
-        <MindMapCanvas :nodes="nodes" :edges="edges" :selected-id="selectedId"
+        <div v-if="!task" class="empty-canvas">
+          <b>还没有导图</b>
+          <p>在上方「① AI 生成」条写一句主题或提示词，点「生成导图」开始；刷新页面只会恢复上次导图，不会自动生成。</p>
+          <p class="hint">也可以点「本地资料 / 导入（可选）」上传文档、粘贴材料或导入已有导图。</p>
+        </div>
+        <MindMapCanvas v-else :nodes="nodes" :edges="edges" :selected-id="selectedId"
                        :collapsed="collapsed" :reset-key="`${task?.id ?? ''}|${metrics?.shape ?? ''}`"
                        @select="onSelect" @toggle="onToggle"
                        @move="onMove" @refs="onRefs" />
@@ -1680,6 +1711,10 @@ h3:first-child { margin-top: 0; }
 .modal-box textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;
   font-size: 13px; line-height: 1.7; resize: vertical; font-family: inherit; }
 .canvas-bar { display: flex; gap: 6px; padding: 8px 12px; background: #fff; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; }
+.empty-canvas { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; padding: 30px; text-align: center; color: #475569; background: #f8fafc; }
+.empty-canvas b { font-size: 16px; color: #0f766e; }
+.empty-canvas p { margin: 0; max-width: 560px; font-size: 13px; line-height: 1.8; }
 .spacer { flex: 1; }
 .canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 .canvas.panning { cursor: grabbing; }

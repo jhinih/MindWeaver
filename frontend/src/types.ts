@@ -130,6 +130,10 @@ export interface AIGenerateBody {
   shape?: string; deep?: boolean; detail?: boolean; params?: Record<string, unknown>
 }
 
+export interface TaskSummary {
+  id: string; source: string; created_at: number
+}
+
 export interface TaskData {
   id: string
   source: string

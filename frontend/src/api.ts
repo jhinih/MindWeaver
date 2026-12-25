@@ -2,7 +2,7 @@ import type {
   AIGenerateBody, AnswerData, ChatApplyResult, ChatReply, ChatSession, CheckResult,
   CollectResult, ConversationResult, Direction, ExternalHit, GenerateStartEvent, KnowledgeItem, KnowledgeWrite,
   LiveResult, MasteryData, MindNode, MindPatch, ModelStatus, PracticeBank, Project,
-  RefWrite, ReferenceItem, RefreshResult, ReportData, StageEvent, TaskData,
+  RefWrite, ReferenceItem, RefreshResult, ReportData, StageEvent, TaskData, TaskSummary,
 } from './types'
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
@@ -36,6 +36,11 @@ export function createTask(path: string, params: Record<string, unknown> = {}): 
 
 export function generateKnowledgeTask(direction: string | null, shape: string): Promise<TaskData> {
   return post<TaskData>('/api/generate/knowledge', { direction, shape })
+}
+
+/** 任务列表按创建时间倒序，首项即最近一次生成的导图，用于刷新后原样恢复。 */
+export function listTasks(): Promise<TaskSummary[]> {
+  return request<TaskSummary[]>('/api/tasks')
 }
 
 export function getTask(id: string): Promise<TaskData> {
