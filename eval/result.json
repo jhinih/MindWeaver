@@ -1,0 +1,142 @@
+{
+  "summary": {
+    "sample_count": 3,
+    "level_accuracy": 1.0,
+    "parent_accuracy": 1.0,
+    "overlap_rate": 0.0,
+    "crossing_edges": 0.0,
+    "canvas_utilization": 0.2576,
+    "repeat_consistency": 1.0,
+    "knowledge_queries": 12,
+    "knowledge_top1_accuracy": 1.0,
+    "reference_coverage": 0.9344,
+    "knowledge_coverage": 0.3115,
+    "reference_link_count": 75,
+    "knowledge_hit_count": 76,
+    "shape_consistency": 1.0,
+    "report_total": 0.8885,
+    "report_dimension_count": 5
+  },
+  "samples": [
+    {
+      "id": "s1",
+      "predicted_nodes": 5,
+      "labeled_nodes": 5,
+      "matched_nodes": 5,
+      "level_accuracy": 1.0,
+      "parent_accuracy": 1.0,
+      "overlap_rate": 0.0,
+      "crossing_edges": 0,
+      "canvas_utilization": 0.2576,
+      "repeat_consistency": 1.0
+    },
+    {
+      "id": "s2",
+      "predicted_nodes": 5,
+      "labeled_nodes": 5,
+      "matched_nodes": 5,
+      "level_accuracy": 1.0,
+      "parent_accuracy": 1.0,
+      "overlap_rate": 0.0,
+      "crossing_edges": 0,
+      "canvas_utilization": 0.2576,
+      "repeat_consistency": 1.0
+    },
+    {
+      "id": "s3",
+      "predicted_nodes": 5,
+      "labeled_nodes": 5,
+      "matched_nodes": 5,
+      "level_accuracy": 1.0,
+      "parent_accuracy": 1.0,
+      "overlap_rate": 0.0,
+      "crossing_edges": 0,
+      "canvas_utilization": 0.2576,
+      "repeat_consistency": 1.0
+    }
+  ],
+  "knowledge_queries": [
+    {
+      "query": "引用溯源",
+      "expected": "K12",
+      "got": "K12"
+    },
+    {
+      "query": "RAG",
+      "expected": "K10",
+      "got": "K10"
+    },
+    {
+      "query": "掌握度",
+      "expected": "K37",
+      "got": "K37"
+    },
+    {
+      "query": "目标检测",
+      "expected": "K20",
+      "got": "K20"
+    },
+    {
+      "query": "MCP",
+      "expected": "K03",
+      "got": "K03"
+    },
+    {
+      "query": "工作流编排",
+      "expected": "K04",
+      "got": "K04"
+    },
+    {
+      "query": "信息抽取",
+      "expected": "K11",
+      "got": "K11"
+    },
+    {
+      "query": "SSE",
+      "expected": "K36",
+      "got": "K36"
+    },
+    {
+      "query": "OCR",
+      "expected": "K35",
+      "got": "K35"
+    },
+    {
+      "query": "Transformer",
+      "expected": "K31",
+      "got": "K31"
+    },
+    {
+      "query": "自动化测试",
+      "expected": "K14",
+      "got": "K14"
+    },
+    {
+      "query": "ELO",
+      "expected": "K39",
+      "got": "K39"
+    }
+  ],
+  "report_dimensions": [
+    {
+      "name": "结构质量",
+      "score": 1.0
+    },
+    {
+      "name": "溯源覆盖",
+      "score": 0.9672
+    },
+    {
+      "name": "布局质量",
+      "score": 1.0
+    },
+    {
+      "name": "知识关联",
+      "score": 0.3115
+    },
+    {
+      "name": "功能可用性",
+      "score": 1.0
+    }
+  ]
+}
