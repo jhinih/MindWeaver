@@ -87,6 +87,7 @@ python -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
 | `backend/mindweaver/llm.py` | **模型适配层**：Chat Completions 兼容协议、`MINDMAP_LLM_*` 配置回落、密钥打码、错误分类、JSON 容错解析 |
 | `backend/mindweaver/generator.py` | **四段式 AI 生成**：骨架/结构/说明/实时参考链接、5 万字全塞阈值、按支检索、引文逐字核验与 `source_ref` 字符区间 |
 | `backend/mindweaver/external.py` | **V7 国内信源优先的网页搜索 + 五源实时外部检索**（`SOURCES` 国内在前：360 搜索 / 必应中国 / DeepSeek 网页搜索三个国内源 + Bing 国际版补充；arXiv/OpenAlex/Crossref/GitHub/StackExchange 学术结果），中文核心词前置的定向检索式、与自身词面相关度挂钩且封顶的国内加成、词面相关性门、去重打分、限额 40 与逐源诊断 |
+| `backend/mindweaver/textutil.py` | **V12 网页文本清洗**：反复解码 `&#183;` / `&#0183;` / `&ensp;` / `&nbsp;` / `&amp;` 等 HTML 实体（含二次编码），取数入口、知识库载入/写入、练习出口三层兜底，杜绝界面乱码 |
 | `backend/mindweaver/relevance.py` | **V5 相关性护栏**：词面 / 跨语言英文术语 / 分支定向 / 节点定向 / 中文词块证据，归属类证据不能单独成立，给每条引用产出相关度与可展示的匹配依据；保留 `static_judge` 供离线文献校验（知识库链接已不再注入导图） |
 | `backend/mindweaver/links.py` | **网页搜索挂接参考链接**：分支定向多方向检索（14 方向 / 40 候选 / 国内信源前 24 席 + 网页结果配额 28，国内源每轮必发、境外源轮换降频）→ 相关性护栏下按分支分批模型挂接 → 只在相关候选里做覆盖兜底 → **节点定向补检索**（节点专属英文检索词）→ 可核验元数据与明确降级 |
 | `backend/mindweaver/chat.py` | **AI 多轮对话**：会话/消息 SQLite、带 id 大纲与选中节点资料注入、每轮刷新 system[0]、导图补丁与应用（复用 genai-mindmap `agent/service.py` 范式）；**切换画布任务后发言以当前任务树为准并自动改绑会话**（`send(..., task_id=)`）；**V11 每轮国内优先网页实时资料进 system（答复以网络最新资料为主、知识库只作印证）**、**补丁新增分支强制挂在选中节点下**、**应用补丁后多轮定向网页检索补料，保证每个节点都有网络资料并可核验网络/知识库占比** |
@@ -94,7 +95,7 @@ python -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
 | `backend/static/` | Vite 构建产物（已生成，开箱即用） |
 | `frontend/src/App.vue` | 工作台主界面、模型服务面板、① AI 生成条（仅手动触发）、刷新恢复最近一次导图与空画布引导、本地资料折叠区、七个功能页签（含网页搜索、生成对话回放/知识库转化收藏）、编辑与撤销重做、指标面板 |
 | `frontend/src/components/MindMapCanvas.vue` | SVG 画布、**viewBox 视口变换（滚轮缩放/拖拽平移/适应全图）**、全图导航小地图、拖拽折叠、**引用/知识点角标** |
-| `tests/` | 166 项单元测试，覆盖解析/抽取/去重/布局/流水线/知识点/练习/评测/模型适配/四段式生成/实时检索与全量挂接/生成对话回放/检索资料收藏/知识库 CRUD/多轮对话/图型切换/**分支定向检索、分批挂接与节点覆盖率兜底**（`test_reference_coverage.py`）/**相关性护栏、静态链接过滤、节点定向补检索与说明阶段检索词串联**（`test_relevance_guard.py`）/**网页搜索源解析、知识库与导图参考链接分离**（`test_web_search_separation.py`）/**国内信源排序加成、定向检索式、国内配额与三档 scope**（`test_domestic_priority.py`）/**生成初始阶段的 SSE 开始帧、阶段对话节点与中断帧**（`test_stream_chat.py`）/**修改节点挂到指定节点、答复实时网页资料护栏、补丁后全节点网络资料覆盖与知识库占比**（`test_chat_web_patch.py`） |
+| `tests/` | 176 项单元测试，覆盖解析/抽取/去重/布局/流水线/知识点/练习/评测/模型适配/四段式生成/实时检索与全量挂接/生成对话回放/检索资料收藏/知识库 CRUD/多轮对话/图型切换/**分支定向检索、分批挂接与节点覆盖率兜底**（`test_reference_coverage.py`）/**相关性护栏、静态链接过滤、节点定向补检索与说明阶段检索词串联**（`test_relevance_guard.py`）/**网页搜索源解析、知识库与导图参考链接分离**（`test_web_search_separation.py`）/**国内信源排序加成、定向检索式、国内配额与三档 scope**（`test_domestic_priority.py`）/**生成初始阶段的 SSE 开始帧、阶段对话节点与中断帧**（`test_stream_chat.py`）/**修改节点挂到指定节点、答复实时网页资料护栏、补丁后全节点网络资料覆盖与知识库占比**（`test_chat_web_patch.py`）/**HTML 实体解码、网页命中标题/摘要/链接清洗、知识库载入写出与练习题目无乱码**（`test_entities.py`） |
 | `eval/` | 人工标注小样本评测集与综合评测脚本 |
 | `samples/` | 演示资料（`软件工程导论.md`、`AI知识点导览.md`）与流水线输出 |
 | `deploy/` | Dockerfile、Compose 与一键部署脚本 |
@@ -160,7 +161,7 @@ python -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
 
 以下数字均由本项目在本机实际执行采集，与 `samples/output/metrics.json`、`eval/result.json` 一致。
 
-**单元测试**：`python -m unittest discover -s tests -v` → **166 项全部通过**（含 `test_llm.py` 配置回落/密钥打码、`test_generator.py` 四段式调用链/引文逐字核验、`test_external_links.py` 相关性门/编号护栏/挂接元数据/降级路径，`test_live_collection.py` 自动挂接/root 可挂/生成对话回放/收藏与恢复，`test_reference_coverage.py` 分支定向检索/分批挂接护栏/节点覆盖/同资料复用上限/骨架检索词与刷新方向复用，`test_relevance_guard.py` 跨分支跨节点护栏/跨语言术语/无证据剔除/知识库与导图链接分离/节点定向补检索/说明阶段检索词串联、`test_web_search_separation.py` 网页搜索源解析/范围默认值/收藏转化/知识库不注入导图、`test_domestic_priority.py` 国内源表顺序/中文核心词前置检索式/加成封顶与相关度挂钩/国内配额与三档 scope/国内统计透传、`test_chat.py::TestTaskRebind` 切换画布任务后以当前树为准并自动改绑会话/补丁节点 id 可被大纲解析、`test_stream_chat.py` SSE 开始帧/阶段节点 index 与 elapsed/材料与深度模式标记/中断帧带最后阶段、`test_chat_web_patch.py` 补丁 parent 规范化（root/无效/其它分支一律改挂选中节点）/实时网页资料过滤与国内优先/补丁后定向补检索与多轮短词兜底/全节点网络资料覆盖与知识库占比，以及知识库 CRUD、多轮对话、图型切换与习题解析）。
+**单元测试**：`python -m unittest discover -s tests -v` → **176 项全部通过**（含 `test_llm.py` 配置回落/密钥打码、`test_generator.py` 四段式调用链/引文逐字核验、`test_external_links.py` 相关性门/编号护栏/挂接元数据/降级路径，`test_live_collection.py` 自动挂接/root 可挂/生成对话回放/收藏与恢复，`test_reference_coverage.py` 分支定向检索/分批挂接护栏/节点覆盖/同资料复用上限/骨架检索词与刷新方向复用，`test_relevance_guard.py` 跨分支跨节点护栏/跨语言术语/无证据剔除/知识库与导图链接分离/节点定向补检索/说明阶段检索词串联、`test_web_search_separation.py` 网页搜索源解析/范围默认值/收藏转化/知识库不注入导图、`test_domestic_priority.py` 国内源表顺序/中文核心词前置检索式/加成封顶与相关度挂钩/国内配额与三档 scope/国内统计透传、`test_chat.py::TestTaskRebind` 切换画布任务后以当前树为准并自动改绑会话/补丁节点 id 可被大纲解析、`test_stream_chat.py` SSE 开始帧/阶段节点 index 与 elapsed/材料与深度模式标记/中断帧带最后阶段、`test_chat_web_patch.py` 补丁 parent 规范化（root/无效/其它分支一律改挂选中节点）/实时网页资料过滤与国内优先/补丁后定向补检索与多轮短词兜底/全节点网络资料覆盖与知识库占比，`test_entities.py` 命名/数字/二次编码实体解码、Bing 页解析与命中清洗、知识库载入写出与收藏、练习题目与判定结果无乱码，以及知识库 CRUD、多轮对话、图型切换与习题解析）。
 
 **命令行流水线**（`samples/AI知识点导览.md`，320 个中间块）：
 
@@ -219,7 +220,11 @@ python -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
 
 **V11 修改节点与网页补料 API 实测**（2026-12-25，真实 DeepSeek + 真实网页搜索）：选中节点 `n_ai_1 交易基本信息` 发言，`context` 返回 `live_hits=4 / live_domestic=4 / web_primary=true`，答复带 4 条国内最新网页资料 URL；把 `parent=root` 的补丁应用并传 `node_id=n_ai_1`，服务端返回 1 条位置校正说明并把新节点挂到 `n_ai_1.children`，新节点即时获得网页搜索资料（如「Query Order_API Dictionary|WeChat Pay Open Platform」），`web_search` 统计 `coverage=1.0 / covered_nodes=35 / node_count=35 / web_refs=79 / kb_refs=0 / web_ratio=1.0 / kb_ratio=0.0`；验证会话与新增节点已清理，任务列表回到 20 条基线、该任务恢复 31 节点。
 
-**前端构建**：Vite 6.4.6，16 个模块，产物 `index.html` 0.43 kB、CSS 13.57 kB、JS 159.71 kB，输出到 `backend/static/`。
+**前端构建**：Vite 6.4.6，16 个模块，产物 `index.html` 0.49 kB、CSS 13.57 kB、JS 159.74 kB，输出到 `backend/static/`。
+
+**V12 乱码修复与官方名称统一**（2026-12-25）：网页搜索源的标题/摘要常带 `&#183;`（·）、`&#0183;`、`&ensp;`、`&nbsp;`、`&amp;`，经「网页搜索 → 知识库收藏 → 巩固练习」一路泄漏到界面，形成截图里的乱码。现在 `textutil.decode_entities` 在 `external._clean`/`_hit` 取数入口解码（最多 3 轮，兼容 `&amp;#183;` 二次编码），`KnowledgeBase` 载入、写入、收藏与 `PracticeEngine` 出口再各兜一层；历史 `ai_knowledge.json`、`chat.db`、`tasks.db` 已一次性迁移清洗（49 行 / 111 个字段、14 条会话消息），并把 K43 名称补全为完整标题。真实接口复测：`/api/knowledge/K43`、`/api/practice/generate`、`/api/practice/check`、`/api/references/live?scope=cn` 全部无实体残留。
+
+**官方项目名称统一**：前端品牌副标题、页面 `<title>`（`frontend/index.html` 与 `backend/static/index.html`）、README 标题与三份 docx 表格统一为 **「MindWeaver 基于大模型的多源资料结构化导图生成与可视化编辑系统」**，旧的产品副标题与简写页面标题不再出现。
 
 **画布交互实测**（Chrome Headless + CDP 触发真实事件）：初始 100%（viewBox 852×613）→ 滚轮放大 118%（722×519）→ 拖拽平移视口偏移 → 适应全图 2%（34961×25154）→ 点击小地图自动恢复 100% 并定位到目标分支，标签清晰可读；＋/1:1 按钮复位正常。**拖拽禁选专项实测**：从画布空白按下拖到左栏文字区域，拖拽中 `body.mw-no-select` 全程保持、选中文本长度 0、viewBox 平移生效，松手后 class 清空；节点拖动与小地图拖动同样为 0 选中；拖拽期侧栏 `user-select:none`、松手后 `auto`，画布常态 `none`，`selectstart` 被拦截。
 
