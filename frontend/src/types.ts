@@ -213,14 +213,24 @@ export interface ChatContext {
   task_id: string; shape: string; node_id: string; node_label: string
   node_material: string; outline_nodes: number; history_turns: number; model: string
   rebound?: boolean
+  live_hits?: number; live_domestic?: number; live_queries?: string[]
+  live_material?: string; web_primary?: boolean
 }
 export interface ChatReply {
   session_id: string; message: ChatMessage; reply: string; patch: MindPatch | null
   context: ChatContext
 }
+export interface PatchWebSearch {
+  channel: string; searched_nodes: number; attached: number
+  covered_nodes: number; node_count: number; coverage: number
+  web_refs: number; kb_refs: number; web_ratio: number; kb_ratio: number
+  domestic_attached: number; domestic_priority: boolean
+  queries: { node: string; label: string; query: string; returned: number }[]
+}
 export interface ChatApplyResult {
   id: string; structure: MindNode; layout: TaskData['layout']; metrics: TaskData['metrics']
   references: Reference[]; applied: number; skipped: string[]
+  added_ids?: string[]; anchor?: string; fixes?: string[]; web_search?: PatchWebSearch | null
 }
 export interface Dimension { name: string; score: number; weight: number; evidence: string; action: string }
 export interface ReportData { task_id: string; source: string; shape: string; total: number; dimensions: Dimension[]; focus: { name: string; action: string }; capabilities: string[] }

@@ -156,9 +156,10 @@ export function chatSend(sid: string, content: string, nodeId = '', deep = false
   return post<ChatReply>(`/api/chat/sessions/${sid}/message`,
     { content, node_id: nodeId, deep, task_id: taskId })
 }
-export function chatApply(sid: string, patchData: MindPatch, taskId = ''): Promise<ChatApplyResult> {
+export function chatApply(sid: string, patchData: MindPatch, taskId = '',
+                          nodeId = '', query = ''): Promise<ChatApplyResult> {
   return post<ChatApplyResult>(`/api/chat/sessions/${sid}/apply`,
-    { patch: patchData, task_id: taskId })
+    { patch: patchData, task_id: taskId, node_id: nodeId, query })
 }
 export function chatSessionDelete(sid: string): Promise<{ deleted: string }> {
   return del<{ deleted: string }>(`/api/chat/sessions/${sid}`)

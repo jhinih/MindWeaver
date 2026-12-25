@@ -130,19 +130,29 @@ class TestSend(unittest.TestCase):
             return "第一轮回答\n```mindmap-patch\n" + \
                    '{"operations":[{"op":"add","parent":"n1","label":"新支"}]}\n```'
 
-        with patch.object(ce.llm, "chat", side_effect=fake_chat):
+        live = {"hits": [{"rank": 1, "title": "分支一最新资料",
+                          "url": "https://news.example/a", "snippet": "分支一相关",
+                          "domestic": True, "source_label": "360搜索",
+                          "search_engine": "360搜索", "score": 2.0}],
+                "queries": ["分支一"], "domestic": 1,
+                "channel": "web_search", "domestic_priority": True}
+        with patch.object(ce, "fetch_live_material", return_value=live), \
+             patch.object(ce.llm, "chat", side_effect=fake_chat):
             r1 = ce.send(cs, store, s["id"], "解释这个节点", "n1")
             r2 = ce.send(cs, store, s["id"], "上一轮我问了什么")
         self.assertIn("[n1] 分支一", calls[0][0]["content"])
         self.assertIn("原文片段", calls[0][0]["content"])
+        self.assertIn("本轮网页实时资料", calls[0][0]["content"])
+        self.assertIn("https://news.example/a", r1["reply"])
+        self.assertEqual(r1["context"]["live_hits"], 1)
         self.assertIn("解释这个节点", [m["content"] for m in calls[0]])
-        # 第二轮 system 仍是最新树，且历史累积
-        self.assertIn("第一轮回答", [m["content"] for m in calls[1]])
+        # 第二轮 system 仍是最新树，且历史累积（答复里带本轮网页资料清单）
+        self.assertTrue(any("第一轮回答" in m["content"] for m in calls[1]))
         self.assertEqual(len(calls[1]), 4)  # system + 2 条历史 + 本轮 user
         self.assertEqual(r1["context"]["node_label"], "分支一")
         self.assertEqual(r1["context"]["history_turns"], 2)
         self.assertIsNotNone(r1["patch"])
-        self.assertEqual(r2["reply"], "第一轮回答")
+        self.assertTrue(r2["reply"].startswith("第一轮回答"))
         self.assertEqual(len(cs.get(s["id"])["messages"]), 4)
         cs.close()
         store.close()
@@ -166,10 +176,18 @@ class TestTaskRebind(unittest.TestCase):
         lb = relayout(b, {"shape": "fishbone"})
         self.store.save("t2", "新任务", {"shape": "fishbone"}, b.to_dict(),
                         lb.to_dict(), lb.metrics, [])
+        self._no_live()
 
     def tearDown(self):
+        self.live_patcher.stop()
         self.cs.close()
         self.store.close()
+
+    def _no_live(self):
+        self.live_patcher = patch.object(ce, "fetch_live_material", return_value={
+            "hits": [], "queries": [], "domestic": 0,
+            "channel": "web_search", "domestic_priority": True})
+        self.live_patcher.start()
 
     def test_send_rebinds_to_current_task(self):
         s = self.cs.create("t1")

@@ -842,7 +842,10 @@ async function applyChat() {
   if (!lastPatch.value) return
   chatBusy.value = true
   try {
-    const r = await chatApply(lastPatch.value.sid, lastPatch.value.patch, task.value?.id ?? '')
+    const anchor = selectedId.value ?? ''
+    const query = `${task.value?.structure?.label ?? ''} ${chatContext.value?.node_label ?? ''}`.trim()
+    const r = await chatApply(lastPatch.value.sid, lastPatch.value.patch,
+                              task.value?.id ?? '', anchor, query)
     if (task.value && r.id === task.value.id) {
       task.value.structure = r.structure
       task.value.layout = r.layout
@@ -850,7 +853,13 @@ async function applyChat() {
       task.value.references = r.references
     }
     lastPatch.value = null
-    chatMsg.value = `已应用 ${r.applied} 条修改，导图现有 ${r.metrics.node_count} 个节点` +
+    const w = r.web_search
+    chatMsg.value = `已应用 ${r.applied} 条修改` +
+      (anchor ? `（新增分支挂在选中节点 ${r.anchor || anchor} 下）` : '') +
+      `，导图现有 ${r.metrics.node_count} 个节点` +
+      (w ? `；网页搜索补 ${w.attached} 条最新资料，覆盖 ${w.covered_nodes}/${w.node_count} 节点，` +
+           `网络资料占比 ${(w.web_ratio * 100).toFixed(0)}%、知识库占比 ${(w.kb_ratio * 100).toFixed(0)}%` : '') +
+      (r.fixes?.length ? `；位置校正：${r.fixes.join('；')}` : '') +
       (r.skipped.length ? `；跳过：${r.skipped.join('；')}` : '')
     status.value = chatMsg.value
   } catch (e) { chatMsg.value = '应用失败：' + msg(e) }
@@ -1163,6 +1172,11 @@ onMounted(async () => {
             <p class="hint">模型 {{ chatContext.model }} · 大纲 {{ chatContext.outline_nodes }} 节点 · 历史 {{ chatContext.history_turns }} 条 · 图型 {{ chatContext.shape }}</p>
             <p class="hint" v-if="chatContext.rebound">会话原先绑定的是另一张导图，本轮已自动改绑到当前画布导图</p>
             <p class="hint" v-if="chatContext.node_label">选中节点：{{ chatContext.node_label }}（{{ chatContext.node_id }}）</p>
+            <p class="hint" v-if="chatContext.live_hits">本轮网页实时资料 {{ chatContext.live_hits }} 条（国内 {{ chatContext.live_domestic }} 条优先），答复以网络最新资料为主，知识库/本地资料只作印证</p>
+            <details v-if="chatContext.live_material" class="live-details">
+              <summary>查看本轮网页最新资料</summary>
+              <p class="snippet">{{ chatContext.live_material }}</p>
+            </details>
             <p class="snippet" v-if="chatContext.node_material">{{ chatContext.node_material }}</p>
             <p class="hint" v-else>未选中节点，本轮按整张导图作答</p>
           </div>
@@ -1184,12 +1198,14 @@ onMounted(async () => {
           </div>
           <div class="btns">
             <button class="mini" @click="quickChat('请解释这个节点，并说明它的原文依据与参考链接')">解释选中节点</button>
-            <button class="mini" @click="quickChat('给选中节点补充两个子分支，并输出 mindmap-patch 补丁')">扩充分支</button>
+            <button class="mini" @click="quickChat('在选中节点下补充两个子分支（add 的 parent 用选中节点 id），并为新增节点实时网页搜索最新资料，输出 mindmap-patch 补丁')">扩充分支</button>
             <button class="mini" @click="quickChat('这张导图分了哪些方向？各举一个关键节点')">梳理全图</button>
           </div>
           <div v-if="lastPatch" class="card">
             <b>导图修改建议（{{ lastPatch.patch.operations.length }} 条）</b>
             <ul><li v-for="(op, i) in lastPatch.patch.operations" :key="i">{{ op.op }} · {{ op.label ?? op.id ?? op.parent }}</li></ul>
+            <p class="hint" v-if="selectedId">新增分支会挂到选中节点 {{ selectedId }} 下，并自动触发网页搜索补齐最新资料</p>
+            <p class="hint" v-else>未选中节点时新增分支挂到根节点；应用后仍会为每个节点补网页资料</p>
             <button class="primary" :disabled="chatBusy" @click="applyChat">应用修改到当前导图</button>
           </div>
           <p class="hint" :class="chatMsg.includes('失败') ? 'bad' : 'ok'">{{ chatMsg }}</p>
@@ -1747,6 +1763,9 @@ h3:first-child { margin-top: 0; }
 .explain { background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 8px; margin: 8px 0; }
 /* AI 多轮对话 */
 .chat-context { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 8px; margin: 8px 0; font-size: 12px; }
+.live-details { margin: 6px 0; }
+.live-details summary { cursor: pointer; color: #0f766e; font-size: 12px; }
+.live-details .snippet { white-space: pre-wrap; word-break: break-word; margin: 6px 0 0; }
 .chat-log { max-height: 300px; min-height: 90px; overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
 .bubble { border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.7; }
 .bubble.user { background: #e0f2fe; align-self: flex-end; max-width: 90%; }

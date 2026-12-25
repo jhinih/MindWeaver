@@ -63,6 +63,8 @@ class ChatMessageRequest(BaseModel):
 class ChatApplyRequest(BaseModel):
     patch: dict
     task_id: str = ""
+    node_id: str = ""       # 本轮选中节点：新增分支一律挂到它下面
+    query: str = ""         # 可选检索方向，供补丁后网页搜索补料使用
 
 
 class CreateTask(BaseModel):
@@ -459,7 +461,8 @@ def chat_apply(sid: str, req: ChatApplyRequest) -> dict:
     if not tid:
         raise HTTPException(400, "会话未绑定导图任务，无法应用修改")
     try:
-        return chat_engine.patch_to_task(store, tid, req.patch)
+        return chat_engine.patch_to_task(store, tid, req.patch,
+                                        anchor=req.node_id, query=req.query)
     except KeyError as exc:
         raise HTTPException(404, str(exc).strip("'")) from exc
 
