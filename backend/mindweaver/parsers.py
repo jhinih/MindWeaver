@@ -135,15 +135,48 @@ def parse_pdf(path: str, source: str = "") -> list[Block]:
 
 
 def parse_image(path: str, source: str = "") -> list[Block]:
-    """图片 OCR 可选适配层：需 Pillow + pytesseract。"""
+    """图片 OCR 适配层：优先离线 RapidOCR（自带中英模型），再回落 Tesseract。"""
+    text = ""
+    # 首选 RapidOCR：onnxruntime 离线推理，不依赖系统安装 Tesseract 引擎
     try:
-        from PIL import Image
-        import pytesseract
-    except ImportError as exc:
-        raise RuntimeError(
-            "图片 OCR 需要可选适配层：pip install pillow pytesseract，并安装 Tesseract 引擎"
-        ) from exc
-    text = pytesseract.image_to_string(Image.open(path), lang="chi_sim+eng")
+        from rapidocr_onnxruntime import RapidOCR
+
+        result, _ = RapidOCR()(path)
+        if result:
+            # 同一行的 OCR 框按纵坐标归组、横坐标排序后合并，避免「1.1」与标题被拆成两段
+            boxes = []
+            for box, txt, *_ in result:
+                s = str(txt).strip()
+                if not s:
+                    continue
+                ys = [pt[1] for pt in box]
+                xs = [pt[0] for pt in box]
+                boxes.append(((min(ys) + max(ys)) / 2, min(xs), max(ys) - min(ys), s))
+            boxes.sort(key=lambda x: (x[0], x[1]))
+            rows: list[list[tuple]] = []
+            for item in boxes:
+                if rows and abs(item[0] - rows[-1][0][0]) <= max(8.0, (rows[-1][0][2] + item[2]) * 0.25):
+                    rows[-1].append(item)
+                else:
+                    rows.append([item])
+            text = "\n".join(" ".join(x[3] for x in sorted(row, key=lambda r: r[1])) for row in rows)
+    except Exception:  # noqa: BLE001 - RapidOCR 不可用时继续尝试 Tesseract
+        pass
+    if not text:
+        try:
+            from PIL import Image
+            import pytesseract
+
+            text = pytesseract.image_to_string(Image.open(path), lang="chi_sim+eng")
+        except ImportError as exc:
+            raise RuntimeError(
+                "图片 OCR 需要可选适配层：pip install rapidocr-onnxruntime（推荐，离线可用）"
+                " 或 pip install pillow pytesseract 并安装 Tesseract 引擎"
+            ) from exc
+        except Exception as exc:  # noqa: BLE001 - Tesseract 引擎缺失或识别失败
+            raise RuntimeError(f"图片 OCR 失败：{exc}") from exc
+    if not text.strip():
+        raise RuntimeError("图片 OCR 未识别出文字，请换用文字更清晰的图片")
     return parse_plain_text(text, source=source)
 
 
