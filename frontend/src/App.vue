@@ -642,17 +642,9 @@ function aiAnalyzeCurrent() {
   const t = (title.value || aiPrompt.value || '资料分析').trim()
   aiGenerate({ topic: t, path: path.value, shape: shape.value, deep: deep.value })
 }
-/** 上传/粘贴后：配了模型就走 AI 分析，没配就明确用本地规则（不冒充 AI）。 */
-async function afterInput(label: string, text?: string) {
-  if (model.value?.configured) {
-    await aiGenerate({
-      topic: (title.value || aiPrompt.value || label).trim(),
-      ...(text ? { text } : { path: path.value }),
-      shape: shape.value, deep: deep.value,
-    })
-  } else {
-    await generate()
-  }
+/** 上传/粘贴后只落盘解析，不自动触发生成；由用户手动选择本地规则或 AI 分析。 */
+async function afterInput(label: string) {
+  status.value = `已解析 ${label} · 点「▤ 本地规则解析」走纯离线规则链，或点「✦ AI 分析当前资料」走四段式 AI 链`
 }
 
 // ---- 资料输入：上传文档 / 粘贴文本 / 导入已有导图 ----
@@ -679,7 +671,7 @@ async function onPasteSubmit() {
     path.value = r.path
     sourceHint.value = `已保存粘贴材料（${r.size} 字节）`
     showText.value = false
-    await afterInput('粘贴材料', pasted.value)
+    await afterInput('粘贴材料')
   } catch (err) { status.value = '解析失败：' + msg(err) }
   finally { busy.value = false }
 }
@@ -1231,6 +1223,7 @@ onMounted(async () => {
             <button @click="showText = true">✎ 粘贴材料</button>
             <button @click="importInput?.click()">⇲ 导入导图</button>
             <button @click="showLocalSources = !showLocalSources">{{ showLocalSources ? '收起' : '展开' }}本地资料条</button>
+            <button :disabled="busy" @click="generate">▤ 本地规则解析</button>
             <button :disabled="busy" @click="aiAnalyzeCurrent">✦ AI 分析当前资料</button>
             <button :disabled="busy" @click="generateKnowledge(null)">◈ 知识点导图</button>
           </div>
@@ -1440,7 +1433,7 @@ onMounted(async () => {
           <button class="src" :disabled="busy" @click="showText = true">✎ 粘贴材料</button>
           <button class="src" :disabled="busy" @click="importInput?.click()">⇲ 导入导图</button>
           <input v-model="title" class="title-in" placeholder="中心主题（可选）" />
-          <button :disabled="busy" @click="generate">解析生成</button>
+          <button :disabled="busy" @click="generate">本地规则解析</button>
           <button :disabled="busy" @click="aiAnalyzeCurrent">AI 分析当前资料</button>
           <button :disabled="busy" @click="generateKnowledge(null)">知识点导图</button>
           <span class="sb-hint" :title="formats?.hint ?? ''">

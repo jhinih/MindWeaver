@@ -321,6 +321,20 @@ def direction_delete(did: str) -> dict:
     return _kb_call(KB.delete_direction, did)
 
 
+def _safe_name(name: str, ext: str) -> str:
+    base = re.sub(r"[^\w.\-\u4e00-\u9fff]", "_", Path(name).stem)[:60] or "资料"
+    return f"{uuid.uuid4().hex[:8]}_{base}{ext}"
+
+
+@app.get("/api/formats")
+def supported_formats() -> dict:
+    """前端展示可导入的资料类型。"""
+    return {"formats": sorted(_EXT_MAP),
+            "import_formats": FORMAT_LABELS,
+            "max_upload_mb": MAX_UPLOAD // 1024 // 1024,
+            "hint": "Markdown / TXT / HTML 按标题层级解析，DOCX / PDF 按样式与字号分档，图片走可选 OCR 适配层；也可直接导入已有导图文件"}
+
+
 @app.post("/api/upload")
 async def upload_document(file: UploadFile = File(...)) -> dict:
     """上传本地资料，落盘后返回可直接传给 /api/tasks 的相对路径。"""
